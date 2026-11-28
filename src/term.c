@@ -50,9 +50,8 @@ void compute_idf(float term[MAX_DOCS][MAX_TERMS][TERM_ATT]){
                 doc = term[d][t][TERM_DOC];
             }
             
-            unsigned short size = 10;
             char output[10] = { '\0' };
-            itoa(1234567, output, size);   
+            itoa(1234567, output);   
         }
     }    
 }
