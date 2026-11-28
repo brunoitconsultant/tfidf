@@ -50,8 +50,15 @@ void compute_idf(float term[MAX_DOCS][MAX_TERMS][TERM_ATT]){
                 doc = term[d][t][TERM_DOC];
             }
             
-            char output[10] = { '\0' };
-            itoa(1234567, output);   
+            char doc[10], seq[10], key[20];
+            itoa(term[d][t][TERM_DOC], doc);
+            itoa(term[d][t][TERM_SEQ], seq);
+            
+            unsigned short c = 0;
+            for(unsigned short d = 0; d < 10 && doc[d] != '\0'; d++) { key[d] = doc[d]; c = d; }
+            for(unsigned short s = 0; s < 10 && seq[s] != '\0'; s++) key[++c] = seq[s];
+            int bla = 0;
+
         }
     }    
 }
