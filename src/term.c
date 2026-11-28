@@ -40,12 +40,19 @@ static void tf(float term[][TERM_ATT]){
     }
 }
 
-int compute_idf(float term[MAX_DOCS][MAX_TERMS][TERM_ATT]){
-    /*unsigned int max = 0;
-    for(unsigned int t = 0; t < (MAX_TERMS - 1) && term[t][TERM_LENGTH] != '\0'; t++) max++;
-    for(unsigned int t = 0; t < max; t++){
-        for(unsigned int i = 0; i < max; i++)
-            if(term[t][TERM_HASH] == term[i][TERM_HASH]) term[t][TERM_CNT]++;
-        term[t][TERM_FREQ] = term[t][TERM_CNT] / max;
-    }*/
+void compute_idf(float term[MAX_DOCS][MAX_TERMS][TERM_ATT]){
+    unsigned short docs = 0;
+    short doc = -1;
+    for(unsigned int d = 0; d < MAX_DOCS && term[d][0][TERM_LENGTH] != '\0'; d++){
+        for(unsigned int t = 0; t < MAX_TERMS && term[d][t][TERM_LENGTH] != '\0'; t++){
+            if(term[d][t][TERM_DOC] != doc){
+                docs++;
+                doc = term[d][t][TERM_DOC];
+            }
+            
+            unsigned short size = 10;
+            char output[10] = { '\0' };
+            itoa(1234567, output, size);   
+        }
+    }    
 }

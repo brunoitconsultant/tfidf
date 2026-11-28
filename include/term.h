@@ -2,6 +2,8 @@
 #define TERM_H
 
 #include "config.h"
+#include "utils.h"
+
 enum schema {
     TERM_DOC            = 0
     ,TERM_SEQ           = 1
@@ -18,5 +20,5 @@ enum schema {
 
 extern float term[MAX_DOCS][MAX_TERMS][TERM_ATT];
 int extract(unsigned char content[MAX_CHARS], unsigned short doc);
-int compute_idf(float term[MAX_DOCS][MAX_TERMS][TERM_ATT]);
+void compute_idf(float term[MAX_DOCS][MAX_TERMS][TERM_ATT]);
 #endif
