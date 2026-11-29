@@ -18,6 +18,7 @@ int extract(unsigned char content[MAX_CHARS], unsigned short doc){
                 term[doc][seq][TERM_SEQ]        = seq;
                 term[doc][seq][TERM_START]      = i;
                 term[doc][seq][TERM_LENGTH]     = 1;
+                term[doc][seq][TERM_CNT]        = 0;
                 seq++;
             }else break;
         }else if ((chr >= 'A' && chr <= 'Z') || (chr >= 'a' && chr <= 'z') || (chr >= '0' && chr <= '9')) term[doc][seq-1][TERM_LENGTH]++;
@@ -33,6 +34,8 @@ static void hashing(unsigned char content[MAX_CHARS], float term[][TERM_ATT]){
     for(unsigned int t = 0; t < MAX_TERMS && term[t][TERM_LENGTH] != '\0'; t++){
         unsigned char word[100] = { '\0' };
         unsigned short chr = 0;
+        word[chr++] = term[t][TERM_DOC] + '0';
+        word[chr++] = '_';
         for(unsigned int c = term[t][TERM_START]; c < (term[t][TERM_START] + term[t][TERM_LENGTH]); c++) word[chr++] = content[c];
         term[t][TERM_HASH] = djb2(word);
     }
@@ -56,12 +59,6 @@ void compute_idf(float term[MAX_DOCS][MAX_TERMS][TERM_ATT]){
                 docs++;
                 doc = term[d][t][TERM_DOC];
             }
-            
-            char doc[10], seq[10], key[20];
-            itoa(term[d][t][TERM_DOC], doc);
-            itoa(term[d][t][TERM_SEQ], seq);
-            
-            concat(doc, seq, key);
         }
     }    
 }

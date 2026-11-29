@@ -15,5 +15,3 @@ void itoa(unsigned int input, char output[]){
     
     output[++x] = '\0';
 }
-
-void concat(char input1[], char input2[], char output[]){ }
