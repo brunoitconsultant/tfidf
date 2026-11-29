@@ -86,9 +86,3 @@ void display_tfidf(float term[][MAX_TERMS][TERM_ATT], unsigned char document[][M
     printf(" %s+---------+---------+------------+------------+%s\n\n", T_DARK, T_END);
 }
 
-
-
-
-
-
-
