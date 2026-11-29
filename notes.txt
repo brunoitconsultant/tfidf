@@ -1,6 +1,10 @@
 ##################################################################################################################
 
 > Usefull commands
+
+    > https://www.cc4e.com/                                         /* the C programming language               */
+    > https://www.youtube.com/watch?v=PaPN51Mm5qQ&t=21376s          /* video                                    */
+
     > git fetch ; git pull                                          /* update current branch from git (remote)  */
     > git add . ; git commit -m "<<message>>" ; git push            /* update git from local                    */
     > git checkout -b feature/<<branch>>                            /* create a feature branch                  */
@@ -11,6 +15,7 @@
       git branch -d <<branch>> ;
       git push origin --delete <<branch>> ;
       git fetch --prune                                             /* deletes old branch and cleanup           */
+
     > clear ; cd ~/words ; make clean ; make -s ; ./tfidf           /* build the app                            */
 
 ##################################################################################################################
