@@ -30,7 +30,7 @@ void display_library(unsigned char documents[][MAX_CHARS]){
                 , pos
                 , (void*)&documents[id][pos]
                 , documents[id][pos]
-                , (documents[id][pos] == '\n' ? T_CHAR_CR "       " : (char[]){ documents[id][pos], '\0' })
+                , (documents[id][pos] == '\n' ? T_CHAR_CR "                  " : (char[]){ documents[id][pos], '\0' })
                 , T_END
             );
             if(pos == (page * MAX_PAGESIZE) - 1){
