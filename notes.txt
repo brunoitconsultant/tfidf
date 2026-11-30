@@ -20,26 +20,6 @@
 
 ##############################################################################################################
 
-> Document                  /* 2D byte-array    : holds documents                                           */
-    [d1]                    > document id       : fixed for now, 0, 1, 2
-    [d2]                    > char byte array   : ABCDEFGH...VWXYZ0...9
-
-
-> Term                      /* 3D byte-array    : holds all doc terms                                       */
-    [d1]                    > document id       : reference to document
-    [d2]                    > sequence id       : incremental term counter
-    [d3]                    > metadata          : [0]   token sequence id
-                                                : [1]   document id
-                                                : [2]   token start pos
-                                                : [3]   token length
-                                                : [4]   token hash(djb2)
-                                                : [5]   term count in document
-                                                : [6]   TF (term frequency)
-                                                : [7]   document count with term
-                                                : [8]   IDF (inverse document frequency)
-                                                : [9]   TF/IDF (term frequency / inverse document frequency)
-
-##############################################################################################################
 
 
 

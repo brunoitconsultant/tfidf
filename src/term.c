@@ -70,16 +70,24 @@ void compute_idf(float term[MAX_DOCS][MAX_TERMS][TERM_ATT]){
             concat(thash, tkey);
 
             hash = djb2(tkey);    
-            unique_term_docs[hash % 500][0] = hash;
-            unique_term_docs[hash % 500][1] = term[doc][t][TERM_HASH];
-            unique_term_docs[hash % 500][2]++;
+
+            unsigned short id = (hash % 500);
+            while(unique_term_docs[id][0] > 0 && unique_term_docs[id][1] != term[doc][t][TERM_HASH]){ id++; }
+
+            unique_term_docs[id][0] = hash;
+            unique_term_docs[id][1] = term[doc][t][TERM_HASH];
+            unique_term_docs[id][2]++;
         }
     }
 
     for(unsigned int i = 0; i < 500; i++){
         if(unique_term_docs[i][0] != '\0'){
-            unique_docs_by_term[unique_term_docs[i][1] % 500][0] = unique_term_docs[i][1];
-            unique_docs_by_term[unique_term_docs[i][1] % 500][1]++;
+            
+            unsigned short id = (unique_term_docs[i][1] % 500);
+            while(unique_docs_by_term[id][0] > 0 && unique_docs_by_term[id][0] != unique_term_docs[i][1]){ id++; }
+
+            unique_docs_by_term[id][0] = unique_term_docs[i][1];
+            unique_docs_by_term[id][1]++;
         }
     }
    
