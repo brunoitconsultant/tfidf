@@ -11,11 +11,13 @@ enum schema {
     ,TERM_LENGTH        = 3
     ,TERM_HASH          = 4
     ,TERM_CNT           = 5
-    ,TERM_FREQ          = 6
-    ,TERM_BOOK_CNT      = 7
-    ,TERM_IDF           = 8
-    ,TERM_TDIDF         = 9
-    ,TERM_ATT           = 10
+    ,TERM_DOC_CNT       = 6
+    ,TERM_TF            = 7
+    ,TERM_DOC_ALL       = 8
+    ,TERM_BOOK_CNT      = 9
+    ,TERM_IDF           = 10
+    ,TERM_TFIDF         = 11
+    ,TERM_ATT           = 12
 };
 
 extern float term[MAX_DOCS][MAX_TERMS][TERM_ATT];

@@ -1,3 +1,4 @@
+#include <math.h>
 #include "utils.h"
 #include "term.h"
 
@@ -44,23 +45,36 @@ static void tf(float term[][TERM_ATT]){
     for(unsigned int t = 0; t < (MAX_TERMS - 1) && term[t][TERM_LENGTH] != '\0'; t++) max++;
     for(unsigned int t = 0; t < max; t++){
         for(unsigned int i = 0; i < max; i++) if(term[t][TERM_HASH] == term[i][TERM_HASH]) term[t][TERM_CNT]++;
-        term[t][TERM_FREQ] = term[t][TERM_CNT] / max;
+        term[t][TERM_DOC_CNT] = max;
+        term[t][TERM_TF] = term[t][TERM_CNT] / max;
     }
 }
 
 void compute_idf(float term[MAX_DOCS][MAX_TERMS][TERM_ATT]){
-    
-    char unique_docs[MAX_DOCS] = { '\0' };
-    unsigned int unique_term_docs[500][3] = { { '\0' } };
-    unsigned int unique_docs_by_term[500][2] = { { '\0' } };
-    
+
+    int nr_docs = 0; 
+    int unique_docs[MAX_DOCS] = { '\0' };
     for(unsigned short doc = 0; doc < MAX_DOCS; doc++){    
         for(unsigned int t = 0; t < (MAX_TERMS - 1) && term[doc][t][TERM_LENGTH] != '\0'; t++){
-            
             char tdoc[100] = { '\0' };
             itoa(term[doc][t][TERM_DOC], tdoc);
             unsigned int hash = djb2(tdoc);
-            unique_docs[hash % MAX_DOCS] = tdoc[0];
+            unique_docs[hash % MAX_DOCS] = hash;        
+        }
+    } 
+    for(unsigned short doc = 0; doc < MAX_DOCS; doc++){
+        if(unique_docs[doc] != '\0') nr_docs++;
+    }
+
+    unsigned int unique_term_docs[500][3] = { { '\0' } };
+    unsigned int unique_docs_by_term[500][2] = { { '\0' } };
+   
+    for(unsigned short doc = 0; doc < MAX_DOCS; doc++){    
+        for(unsigned int t = 0; t < (MAX_TERMS - 1) && term[doc][t][TERM_LENGTH] != '\0'; t++){
+
+            char tdoc[100] = { '\0' };
+            itoa(term[doc][t][TERM_DOC], tdoc);
+            unsigned int hash = djb2(tdoc);
 
             char tkey  [50]    = { '\0' }; 
             char thash [50]    = { '\0' };
@@ -70,16 +84,24 @@ void compute_idf(float term[MAX_DOCS][MAX_TERMS][TERM_ATT]){
             concat(thash, tkey);
 
             hash = djb2(tkey);    
-            unique_term_docs[hash % 500][0] = hash;
-            unique_term_docs[hash % 500][1] = term[doc][t][TERM_HASH];
-            unique_term_docs[hash % 500][2]++;
+
+            unsigned short id = (hash % 500);
+            while(unique_term_docs[id][0] > 0 && unique_term_docs[id][1] != term[doc][t][TERM_HASH]){ id++; }
+
+            unique_term_docs[id][0] = hash;
+            unique_term_docs[id][1] = term[doc][t][TERM_HASH];
+            unique_term_docs[id][2]++;
         }
     }
 
     for(unsigned int i = 0; i < 500; i++){
         if(unique_term_docs[i][0] != '\0'){
-            unique_docs_by_term[unique_term_docs[i][1] % 500][0] = unique_term_docs[i][1];
-            unique_docs_by_term[unique_term_docs[i][1] % 500][1]++;
+            
+            unsigned short id = (unique_term_docs[i][1] % 500);
+            while(unique_docs_by_term[id][0] > 0 && unique_docs_by_term[id][0] != unique_term_docs[i][1]){ id++; }
+
+            unique_docs_by_term[id][0] = unique_term_docs[i][1];
+            unique_docs_by_term[id][1]++;
         }
     }
    
@@ -93,6 +115,9 @@ void compute_idf(float term[MAX_DOCS][MAX_TERMS][TERM_ATT]){
                 } 
             } 
             term[doc][t][TERM_BOOK_CNT] = bk_cnt;
+            term[doc][t][TERM_DOC_ALL] = nr_docs;
+            term[doc][t][TERM_IDF] = log(term[doc][t][TERM_DOC_ALL] / term[doc][t][TERM_BOOK_CNT]);
+            term[doc][t][TERM_TFIDF] = term[doc][t][TERM_TF] * term[doc][t][TERM_IDF];
         }
     }
 }
