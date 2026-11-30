@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include "document.h"
 
-unsigned char document[MAX_DOCS][MAX_CHARS] = { { '\0' } };
+char document[MAX_DOCS][MAX_CHARS] = { { '\0' } };
 
 int upload(char method){
     char c;

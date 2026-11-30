@@ -1,10 +1,11 @@
-#include "djb2.h"
+#include "utils.h"
 #include "term.h"
 
-float term[MAX_DOCS][MAX_TERMS][7] = { { { '\0' } } };
-static void tf(float term[][7]);
+float term[MAX_DOCS][MAX_TERMS][TERM_ATT] = { { { '\0' } } };
+static void tf(float term[][TERM_ATT]);
+static void hashing(char content[MAX_CHARS], float term[][TERM_ATT]);
 
-int extract(unsigned char content[MAX_CHARS], unsigned short doc){
+int extract(char content[MAX_CHARS], unsigned short doc){
     unsigned char chr, prev = '\0';
     unsigned int seq = 0;
     for(unsigned int i = 0; ((chr = content[i]) != '\0'); i++){
@@ -13,31 +14,85 @@ int extract(unsigned char content[MAX_CHARS], unsigned short doc){
             && ((prev < '0' || (prev > '9' && prev < 'A') || ((prev > 'Z' && prev < 'a') && prev > 'z')))
         ){
             if(seq < (MAX_TERMS - 1)){
-                term[doc][seq][0] = seq;
-                term[doc][seq][1] = doc;
-                term[doc][seq][2] = i;
-                term[doc][seq][3] = 1;
-                term[doc][seq][5] = 0;
-                term[doc][seq][6] = 0;
+                term[doc][seq][TERM_DOC]        = doc;
+                term[doc][seq][TERM_SEQ]        = seq;
+                term[doc][seq][TERM_START]      = i;
+                term[doc][seq][TERM_LENGTH]     = 1;
+                term[doc][seq][TERM_CNT]        = 0;
                 seq++;
             }else break;
-        }else if ((chr >= 'A' && chr <= 'Z') || (chr >= 'a' && chr <= 'z') || (chr >= '0' && chr <= '9')){
-            term[doc][seq-1][3]++;
-            term[doc][seq-1][4] = djb2(content, term[doc][seq-1][2], term[doc][seq-1][3]);
-        }
+        }else if ((chr >= 'A' && chr <= 'Z') || (chr >= 'a' && chr <= 'z') || (chr >= '0' && chr <= '9')) term[doc][seq-1][TERM_LENGTH]++;
         prev = chr;
     }
-    term[doc][seq][3] = '\0';
+    term[doc][seq][TERM_LENGTH] = '\0';
+    hashing(content, term[doc]);
     tf(term[doc]);
     return 0;
 }
 
-static void tf(float term[][7]){ 
+static void hashing(char content[MAX_CHARS], float term[][TERM_ATT]){ 
+    for(unsigned int t = 0; t < MAX_TERMS && term[t][TERM_LENGTH] != '\0'; t++){
+        char word[100] = { '\0' };
+        unsigned short chr = 0;
+        for(unsigned int c = term[t][TERM_START]; c < (term[t][TERM_START] + term[t][TERM_LENGTH]); c++) word[chr++] = content[c];
+        term[t][TERM_HASH] = djb2(word);
+    }
+}
+
+static void tf(float term[][TERM_ATT]){ 
     unsigned int max = 0;
-    for(unsigned int t = 0; t < (MAX_TERMS - 1) && term[t][3] != '\0'; t++) max++;
+    for(unsigned int t = 0; t < (MAX_TERMS - 1) && term[t][TERM_LENGTH] != '\0'; t++) max++;
     for(unsigned int t = 0; t < max; t++){
-        for(unsigned int i = 0; i < max; i++)
-            if(term[t][4] == term[i][4]) term[t][5]++;
-        term[t][6] = term[t][5] / max;
+        for(unsigned int i = 0; i < max; i++) if(term[t][TERM_HASH] == term[i][TERM_HASH]) term[t][TERM_CNT]++;
+        term[t][TERM_FREQ] = term[t][TERM_CNT] / max;
+    }
+}
+
+void compute_idf(float term[MAX_DOCS][MAX_TERMS][TERM_ATT]){
+    
+    char unique_docs[MAX_DOCS] = { '\0' };
+    unsigned int unique_term_docs[500][3] = { { '\0' } };
+    unsigned int unique_docs_by_term[500][2] = { { '\0' } };
+    
+    for(unsigned short doc = 0; doc < MAX_DOCS; doc++){    
+        for(unsigned int t = 0; t < (MAX_TERMS - 1) && term[doc][t][TERM_LENGTH] != '\0'; t++){
+            
+            char tdoc[100] = { '\0' };
+            itoa(term[doc][t][TERM_DOC], tdoc);
+            unsigned int hash = djb2(tdoc);
+            unique_docs[hash % MAX_DOCS] = tdoc[0];
+
+            char tkey  [50]    = { '\0' }; 
+            char thash [50]    = { '\0' };
+            itoa(term[doc][t][TERM_DOC], tkey);
+            concat((char[]){ '_', '\0' }, tkey);
+            itoa(term[doc][t][TERM_HASH], thash);
+            concat(thash, tkey);
+
+            hash = djb2(tkey);    
+            unique_term_docs[hash % 500][0] = hash;
+            unique_term_docs[hash % 500][1] = term[doc][t][TERM_HASH];
+            unique_term_docs[hash % 500][2]++;
+        }
+    }
+
+    for(unsigned int i = 0; i < 500; i++){
+        if(unique_term_docs[i][0] != '\0'){
+            unique_docs_by_term[unique_term_docs[i][1] % 500][0] = unique_term_docs[i][1];
+            unique_docs_by_term[unique_term_docs[i][1] % 500][1]++;
+        }
+    }
+   
+    for(unsigned short doc = 0; doc < MAX_DOCS; doc++){
+        for(unsigned int t = 0; t < (MAX_TERMS - 1) && term[doc][t][TERM_LENGTH] != '\0'; t++){
+            unsigned int bk_cnt = 0;
+            for(unsigned int i = 0; i < 500; i++){ 
+                if(unique_docs_by_term[i][0] == term[doc][t][TERM_HASH]) { 
+                    bk_cnt = unique_docs_by_term[i][1];
+                    break; 
+                } 
+            } 
+            term[doc][t][TERM_BOOK_CNT] = bk_cnt;
+        }
     }
 }
