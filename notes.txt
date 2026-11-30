@@ -13,6 +13,8 @@ Usefull commands
 
     git push -u origin feature/<<branch>>                                       /* push new branch to git (remote)          */
 
+    git switch <<branch>>                                                       /* switches to a remote branch              */
+
     gh auth login                                                               /* login to GitHub (sudo apt install gh)    */
 
     gh pr create --title "<<title>>" --body "<<body>>"                          /* create a pull request                    */

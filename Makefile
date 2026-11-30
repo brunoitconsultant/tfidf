@@ -9,7 +9,7 @@ HDRS = $(wildcard include/*.h)
 all: $(TARGETS)
 
 tfidf: $(SRCS) $(HDRS)
-	$(CC) $(CFLAGS) $(SRCS) -o tfidf
+	$(CC) $(CFLAGS) $(SRCS) -o tfidf -lm
 
 clean:
 	@rm -f $(TARGETS)
