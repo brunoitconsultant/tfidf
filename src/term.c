@@ -51,25 +51,48 @@ static void tf(float term[][TERM_ATT]){
 void compute_idf(float term[MAX_DOCS][MAX_TERMS][TERM_ATT]){
     
     unsigned char unique_docs[MAX_DOCS] = { '\0' };
-    //unsigned int unique_term_docs[MAX_TERMS][2] = { { '\0' } };
+    unsigned int unique_term_docs[500][3] = { { '\0' } };
+    unsigned int unique_docs_by_term[500][2] = { { '\0' } };
     
     for(unsigned short doc = 0; doc < MAX_DOCS; doc++){    
         for(unsigned int t = 0; t < (MAX_TERMS - 1) && term[doc][t][TERM_LENGTH] != '\0'; t++){
             
-            /* START: Adds to the deduplicated list of DOCS*/
             unsigned char tdoc[100] = { '\0' };
             itoa(term[doc][t][TERM_DOC], tdoc);
             unsigned int hash = djb2(tdoc);
             unique_docs[hash % MAX_DOCS] = tdoc[0];
-            /* END */
 
-            unsigned char new[10] = { ' ', 'e', 'f', 'g', '\0' }; 
-            char append2[10] = { 'a', 'b', 'c', 'd', '\0' }; 
-            concat(new, append2);
+            unsigned char tkey  [50]    = { '\0' }; 
+            unsigned char thash [50]    = { '\0' };
+            itoa(term[doc][t][TERM_DOC], tkey);
+            concat((char[]){ '_', '\0' }, tkey);
+            itoa(term[doc][t][TERM_HASH], thash);
+            concat(thash, tkey);
 
-
-
+            hash = djb2(tkey);    
+            unique_term_docs[hash % 500][0] = hash;
+            unique_term_docs[hash % 500][1] = term[doc][t][TERM_HASH];
+            unique_term_docs[hash % 500][2]++;
         }
+    }
 
+    for(unsigned int i = 0; i < 500; i++){
+        if(unique_term_docs[i][0] != '\0'){
+            unique_docs_by_term[unique_term_docs[i][1] % 500][0] = unique_term_docs[i][1];
+            unique_docs_by_term[unique_term_docs[i][1] % 500][1]++;
+        }
+    }
+   
+    for(unsigned short doc = 0; doc < MAX_DOCS; doc++){
+        for(unsigned int t = 0; t < (MAX_TERMS - 1) && term[doc][t][TERM_LENGTH] != '\0'; t++){
+            unsigned int bk_cnt = 0;
+            for(unsigned int i = 0; i < 500; i++){ 
+                if(unique_docs_by_term[i][0] == term[doc][t][TERM_HASH]) { 
+                    bk_cnt = unique_docs_by_term[i][1];
+                    break; 
+                } 
+            } 
+            term[doc][t][TERM_BOOK_CNT] = bk_cnt;
+        }
     }
 }

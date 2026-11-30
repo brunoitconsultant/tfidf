@@ -13,7 +13,7 @@ void display_menu(){
     printf(" %s|  --------------------------------------------------------|%s\n",    T_CYAN,                 T_END  );
     printf(" %s|  %c. Print Statistics                                     |%s\n",   T_CYAN, STATS,          T_END  );
     printf(" %s|  %c. Print Documents                                      |%s\n",   T_CYAN, DOCS,           T_END  );
-    printf(" %s|  %c. Print TFIDF                                          |%s\n",   T_CYAN, TFIDF,          T_END  );
+    printf(" %s|  %c. Print TF / IDF                                       |%s\n",   T_CYAN, TFIDF,          T_END  );
     printf(" %s|  --------------------------------------------------------|%s\n",    T_CYAN,                 T_END  );
     printf(" %s|  %c  Exit                                                 |%s\n",   T_CYAN, EXIT,           T_END  );
     printf(" %s+----------------------------------------------------------+%s\n\n",  T_CYAN,                 T_END  );
