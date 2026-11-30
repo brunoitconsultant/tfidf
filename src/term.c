@@ -1,4 +1,4 @@
-#include "djb2.h"
+#include "utils.h"
 #include "term.h"
 
 float term[MAX_DOCS][MAX_TERMS][TERM_ATT] = { { { '\0' } } };
@@ -34,8 +34,6 @@ static void hashing(unsigned char content[MAX_CHARS], float term[][TERM_ATT]){
     for(unsigned int t = 0; t < MAX_TERMS && term[t][TERM_LENGTH] != '\0'; t++){
         unsigned char word[100] = { '\0' };
         unsigned short chr = 0;
-        word[chr++] = term[t][TERM_DOC] + '0';
-        word[chr++] = '_';
         for(unsigned int c = term[t][TERM_START]; c < (term[t][TERM_START] + term[t][TERM_LENGTH]); c++) word[chr++] = content[c];
         term[t][TERM_HASH] = djb2(word);
     }
@@ -51,14 +49,27 @@ static void tf(float term[][TERM_ATT]){
 }
 
 void compute_idf(float term[MAX_DOCS][MAX_TERMS][TERM_ATT]){
-    unsigned short docs = 0;
-    short doc = -1;
-    for(unsigned int d = 0; d < MAX_DOCS && term[d][0][TERM_LENGTH] != '\0'; d++){
-        for(unsigned int t = 0; t < MAX_TERMS && term[d][t][TERM_LENGTH] != '\0'; t++){
-            if(term[d][t][TERM_DOC] != doc){
-                docs++;
-                doc = term[d][t][TERM_DOC];
-            }
+    
+    unsigned char unique_docs[MAX_DOCS] = { '\0' };
+    //unsigned int unique_term_docs[MAX_TERMS][2] = { { '\0' } };
+    
+    for(unsigned short doc = 0; doc < MAX_DOCS; doc++){    
+        for(unsigned int t = 0; t < (MAX_TERMS - 1) && term[doc][t][TERM_LENGTH] != '\0'; t++){
+            
+            /* START: Adds to the deduplicated list of DOCS*/
+            unsigned char tdoc[100] = { '\0' };
+            itoa(term[doc][t][TERM_DOC], tdoc);
+            unsigned int hash = djb2(tdoc);
+            unique_docs[hash % MAX_DOCS] = tdoc[0];
+            /* END */
+
+            unsigned char new[10] = { ' ', 'e', 'f', 'g', '\0' }; 
+            char append2[10] = { 'a', 'b', 'c', 'd', '\0' }; 
+            concat(new, append2);
+
+
+
         }
-    }    
+
+    }
 }
