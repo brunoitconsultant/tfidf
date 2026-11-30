@@ -19,6 +19,6 @@ enum schema {
 };
 
 extern float term[MAX_DOCS][MAX_TERMS][TERM_ATT];
-int extract(unsigned char content[MAX_CHARS], unsigned short doc);
-void compute_idf(float term[MAX_DOCS][MAX_TERMS][TERM_ATT]);
+int extract         (char content[MAX_CHARS], unsigned short doc);
+void compute_idf    (float term[MAX_DOCS][MAX_TERMS][TERM_ATT]);
 #endif

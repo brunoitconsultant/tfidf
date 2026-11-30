@@ -3,9 +3,9 @@
 
 float term[MAX_DOCS][MAX_TERMS][TERM_ATT] = { { { '\0' } } };
 static void tf(float term[][TERM_ATT]);
-static void hashing(unsigned char content[MAX_CHARS], float term[][TERM_ATT]);
+static void hashing(char content[MAX_CHARS], float term[][TERM_ATT]);
 
-int extract(unsigned char content[MAX_CHARS], unsigned short doc){
+int extract(char content[MAX_CHARS], unsigned short doc){
     unsigned char chr, prev = '\0';
     unsigned int seq = 0;
     for(unsigned int i = 0; ((chr = content[i]) != '\0'); i++){
@@ -30,9 +30,9 @@ int extract(unsigned char content[MAX_CHARS], unsigned short doc){
     return 0;
 }
 
-static void hashing(unsigned char content[MAX_CHARS], float term[][TERM_ATT]){ 
+static void hashing(char content[MAX_CHARS], float term[][TERM_ATT]){ 
     for(unsigned int t = 0; t < MAX_TERMS && term[t][TERM_LENGTH] != '\0'; t++){
-        unsigned char word[100] = { '\0' };
+        char word[100] = { '\0' };
         unsigned short chr = 0;
         for(unsigned int c = term[t][TERM_START]; c < (term[t][TERM_START] + term[t][TERM_LENGTH]); c++) word[chr++] = content[c];
         term[t][TERM_HASH] = djb2(word);
@@ -50,20 +50,20 @@ static void tf(float term[][TERM_ATT]){
 
 void compute_idf(float term[MAX_DOCS][MAX_TERMS][TERM_ATT]){
     
-    unsigned char unique_docs[MAX_DOCS] = { '\0' };
+    char unique_docs[MAX_DOCS] = { '\0' };
     unsigned int unique_term_docs[500][3] = { { '\0' } };
     unsigned int unique_docs_by_term[500][2] = { { '\0' } };
     
     for(unsigned short doc = 0; doc < MAX_DOCS; doc++){    
         for(unsigned int t = 0; t < (MAX_TERMS - 1) && term[doc][t][TERM_LENGTH] != '\0'; t++){
             
-            unsigned char tdoc[100] = { '\0' };
+            char tdoc[100] = { '\0' };
             itoa(term[doc][t][TERM_DOC], tdoc);
             unsigned int hash = djb2(tdoc);
             unique_docs[hash % MAX_DOCS] = tdoc[0];
 
-            unsigned char tkey  [50]    = { '\0' }; 
-            unsigned char thash [50]    = { '\0' };
+            char tkey  [50]    = { '\0' }; 
+            char thash [50]    = { '\0' };
             itoa(term[doc][t][TERM_DOC], tkey);
             concat((char[]){ '_', '\0' }, tkey);
             itoa(term[doc][t][TERM_HASH], thash);

@@ -19,7 +19,7 @@ void display_menu(){
     printf(" %s+----------------------------------------------------------+%s\n\n",  T_CYAN,                 T_END  );
 }
 
-void display_library(unsigned char documents[][MAX_CHARS]){
+void display_library(char documents[][MAX_CHARS]){
     printf(" %s+-------------+----------------+------+--------------------+%s\n", T_DARK, T_END);
     printf(" %s| array[n]    | address        | char | value              |%s\n", T_DARK, T_END);
     printf(" %s+-------------+----------------+------+--------------------+%s\n", T_DARK, T_END);  
@@ -44,7 +44,7 @@ void display_library(unsigned char documents[][MAX_CHARS]){
     printf(" %s+-------------+----------------+------+--------------------+%s\n\n", T_DARK, T_END);
 }
 
-void display_stats(unsigned char documents[][MAX_CHARS]){
+void display_stats(char documents[][MAX_CHARS]){
     unsigned int docs = 0, rows = 0, words = 0, chars = 0;
     unsigned char chr, prev = '\0';
     printf(" %s+----------------------------------------------------------+%s\n", T_DARK, T_END);
@@ -65,16 +65,16 @@ void display_stats(unsigned char documents[][MAX_CHARS]){
     printf(" %s+----------------------------------------------------------+%s\n\n", T_DARK, T_END);
 }
 
-void display_tfidf(float term[][MAX_TERMS][TERM_ATT], unsigned char document[][MAX_CHARS]){
-    printf(" %s+--------+----------+------------+------------+------------+%s\n", T_DARK, T_END);
-    printf(" %s| doc[n] | term[n]  | value      | hash(djb2) | term freq. |%s\n", T_DARK, T_END);
-    printf(" %s+--------+----------+------------+------------+------------+%s\n", T_DARK, T_END);
+void display_tfidf(float term[][MAX_TERMS][TERM_ATT], char document[][MAX_CHARS]){
+    printf(" %s+--------+----------+------------+------------+------------+------------+%s\n", T_DARK, T_END);
+    printf(" %s| doc[n] | term[n]  | value      | hash(djb2) | term freq. | doc freq.  |%s\n", T_DARK, T_END);
+    printf(" %s+--------+----------+------------+------------+------------+------------+%s\n", T_DARK, T_END);
     for(unsigned short doc = 0; doc < MAX_DOCS; doc++){
         for(pos = 0; pos < (page * MAX_PAGESIZE) && term[doc][pos][TERM_LENGTH] != '\0'; pos++){
             printf(" %s| [%4d] | [%6.0f] | ", T_DARK, doc, term[doc][pos][TERM_SEQ]);
             for(unsigned short i = term[doc][pos][2]; i < (term[doc][pos][TERM_START] + term[doc][pos][TERM_LENGTH]); i++){ printf("%c", document[doc][i]); }
             for(unsigned short i = 0; i < (11 - term[doc][pos][TERM_LENGTH]); i++){ printf(" "); } printf("|%s", T_END);
-            printf("%s %-10.0f | %-10.8f |%s", T_DARK, term[doc][pos][TERM_HASH], term[doc][pos][TERM_FREQ], T_END);
+            printf("%s %-10.0f | %-10.8f | %-10.0f |%s", T_DARK, term[doc][pos][TERM_HASH], term[doc][pos][TERM_FREQ], term[doc][pos][TERM_BOOK_CNT], T_END);
             if(pos == (page * MAX_PAGESIZE) - 1){
                 printf(" press '+' & ENTER for more.. ");
                 unsigned char t;
@@ -83,6 +83,6 @@ void display_tfidf(float term[][MAX_TERMS][TERM_ATT], unsigned char document[][M
             }else printf("\n");
         }
     }
-    printf(" %s+---------+---------+------------+------------+------------+%s\n\n", T_DARK, T_END);
+    printf(" %s+---------+---------+------------+------------+------------+------------+%s\n\n", T_DARK, T_END);
 }
 
