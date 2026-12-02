@@ -1,0 +1,27 @@
+#ifndef TFIDF_H
+#define TFIDF_H
+
+#define MAX_DOCS            3
+#define MAX_DOC_BUFFER      150000000
+#define MAX_DOC_TOKENS      20000000
+
+enum token {
+    TOKEN                   = 0         // Token: (auto) sequence ID
+    , BYTE_OFFSET           = 1         // Token: starts at position
+    , LENGTH                = 2         // Token: length
+    , HASH                  = 3         // Token: hash (djb2)
+    , CNT                   = 4         // Token: count repeates in Document
+    , TF                    = 5         // Token: Term Frequency
+    , IDF                   = 6         // Token: Inverse Document Frequency
+    , TFIDF                 = 7         // Token: Term Frequency / Inverse Document Frequency
+    , DOC                   = 8         // Document: (auto) sequence ID
+    , DOC_TOKENS            = 9         // Document: count tokens
+    , DOC_CNT               = 10        // Document: Corp (count documents)
+    , DOC_FREQ              = 11        // Document: count documents a Token appears in
+    , SCHEMA                = 12        // Nr. Fields
+};
+
+extern char                 document[MAX_DOCS][MAX_DOC_BUFFER];
+extern float                token   [MAX_DOCS][MAX_DOC_TOKENS][SCHEMA];
+int                         upload  (char method);
+#endif

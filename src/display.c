@@ -19,7 +19,7 @@ void display_menu(){
     printf(" %s+--------------------------------------------------------+%s\n\n",  T_CYAN,              T_END  );
 }
 
-void display_library(char documents[][MAX_CHARS]){
+void display_documents(char documents[MAX_DOCS][MAX_DOC_BUFFER]){
     printf(" %s+-------------+----------------+------+------------------+%s\n", T_DARK, T_END);
     printf(" %s| array       | address        | char | value            |%s\n", T_DARK, T_END);
     printf(" %s+-------------+----------------+------+------------------+%s\n", T_DARK, T_END);  
@@ -44,7 +44,7 @@ void display_library(char documents[][MAX_CHARS]){
     printf(" %s+-------------+----------------+------+------------------+%s\n\n", T_DARK, T_END);
 }
 
-void display_stats(char documents[][MAX_CHARS]){
+void display_stats(char documents[MAX_DOCS][MAX_DOC_BUFFER]){
     unsigned int docs = 0, rows = 0, words = 0, chars = 0;
     unsigned char chr, prev = '\0';
     printf(" %s+--------------------------------------------------------+%s\n", T_DARK, T_END);
@@ -65,7 +65,7 @@ void display_stats(char documents[][MAX_CHARS]){
     printf(" %s+--------------------------------------------------------+%s\n\n", T_DARK, T_END);
 }
 
-void display_tfidf(float token[][MAX_TERMS][SCHEMA], char document[][MAX_CHARS]){
+void display_tfidf(float token[MAX_DOCS][MAX_DOC_TOKENS][SCHEMA], char document[MAX_DOCS][MAX_DOC_BUFFER]){
     printf(" %s+-----+------+----------------------+---------+----------+------------+-----------+--------------+------------+------------+%s\n", T_DARK, T_END);
     printf(" %s| Doc | Id   | Token                | Repeats | Doc Size | TF         | Corp Size | Seen in Docs | IDF        | TF/IDF     |%s\n", T_DARK, T_END);
     printf(" %s+-----+------+----------------------+---------+----------+------------+-----------+--------------+------------+------------+%s\n", T_DARK, T_END);
