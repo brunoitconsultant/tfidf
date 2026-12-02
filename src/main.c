@@ -19,7 +19,7 @@ int main(void) {
         else if (   choice     == M_STATS   )   display_stats       (document);
         else if (   choice     == M_DOCS    )   display_documents   (document);
         else if (   choice     == M_TFIDF   )   display_tfidf       (token, document);
-        else                                return 999;
+        else                                    return 999;
     }
 }
 
