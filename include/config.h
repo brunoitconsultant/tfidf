@@ -1,9 +1,6 @@
 #ifndef CONFIG_H
 #define CONFIG_H
 
-#define MAX_DOCS            3
-#define MAX_CHARS           150000000
-#define MAX_TERMS           20000000
 #define MAX_PAGESIZE        40
 
 #define T_CYAN              "\033[44m\033[37m"
@@ -16,14 +13,15 @@
 #define T_ERASE_LINE_ABOVE  "\033[1A\r\033[K"
 #define T_DOWN              "\033[1B"
 
-enum menu {
-    SHOW                    = '0'
-    ,DOC_1                  = '1'
-    ,DOC_2                  = '2'
-    ,DOC_3                  = '3'
-    ,STATS                  = '4'
-    ,DOCS                   = '5'
-    ,TFIDF                  = '6'
-    ,EXIT                   = '9'
+enum _menu {
+    M_SHOW                  = '0'
+    , M_DOC_1               = '1'
+    , M_DOC_2               = '2'
+    , M_DOC_3               = '3'
+    , M_STATS               = '4'
+    , M_DOCS                = '5'
+    , M_TFIDF               = '6'
+    , M_EXIT                = '9'
 };
+
 #endif
