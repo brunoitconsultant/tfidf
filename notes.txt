@@ -18,8 +18,6 @@ Usefull commands
     gh auth login                                                               /* login to GitHub (sudo apt install gh)    */
 
     gh pr create --title "<<title>>" --body "<<body>>"                          /* create a pull request                    */
-    gh pr view <<pr id>> --web                                                  /* open it directly from your terminal      */
-    gh pr merge <<pr id>> --merge --delete-branch                               /* merge main & delete remote/local branch  */
 
     git checkout main ;
       git branch -d <<branch>> ;
