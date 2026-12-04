@@ -10,7 +10,7 @@
 ### > TFIDF = TF * IDF
 
 ##  DEPENDENCIES
-<img width="527" height="147" alt="image" src="https://github.com/user-attachments/assets/749998e8-a7d8-4fb5-98d0-38e12e79e7bd" />
+<img width="608" height="170" alt="image" src="https://github.com/user-attachments/assets/39a1b832-5619-4c62-85da-80fefd68a2d1" />
 
 ##  RUN IN BASH
 ### > GET SOURCES
