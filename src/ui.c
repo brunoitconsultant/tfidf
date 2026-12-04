@@ -1,9 +1,21 @@
 #include <stdio.h>
-#include "display.h"
+#include "ui.h"
+
+#define MAX_PAGESIZE        40
+
+#define T_CYAN              "\033[44m\033[37m"
+#define T_DARK              "\033[38;5;51;48;5;234m"
+#define T_END               "\033[0m"
+#define T_CHAR_CR           "\xE2\x86\xB5"
+#define T_UP                "\033[1A"
+#define T_HORIZ_ABS         "\033[49G"
+#define T_ERASE_LINE        "\033[K"
+#define T_ERASE_LINE_ABOVE  "\033[1A\r\033[K"
+#define T_DOWN              "\033[1B"
 
 unsigned int pos, page = 1;
 
-void display_menu(){
+void show_menu(){
     printf(" %s+--------------------------------------------------------+%s" "\n", T_CYAN,              T_END  );
     printf(" %s| Pick one of the following operations:                  |%s\n",    T_CYAN,              T_END  );
     printf(" %s+--------------------------------------------------------+%s\n",    T_CYAN,              T_END  );
@@ -11,15 +23,15 @@ void display_menu(){
     printf(" %s|  %c. Upload Doc 2                                       |%s\n",   T_CYAN, M_DOC_2,     T_END  );
     printf(" %s|  %c. Upload Doc 3                                       |%s\n",   T_CYAN, M_DOC_3,     T_END  );
     printf(" %s|  ------------------------------------------------------|%s\n",    T_CYAN,              T_END  );
-    printf(" %s|  %c. Print Statistics                                   |%s\n",   T_CYAN, M_STATS,     T_END  );
-    printf(" %s|  %c. Print Documents                                    |%s\n",   T_CYAN, M_DOCS,      T_END  );
-    printf(" %s|  %c. Print TF / IDF                                     |%s\n",   T_CYAN, M_TFIDF,     T_END  );
+    printf(" %s|  %c. Show Statistics                                    |%s\n",   T_CYAN, M_STATS,     T_END  );
+    printf(" %s|  %c. Show Documents                                     |%s\n",   T_CYAN, M_DOCS,      T_END  );
+    printf(" %s|  %c. Show TF / IDF                                      |%s\n",   T_CYAN, M_TFIDF,     T_END  );
     printf(" %s|  ------------------------------------------------------|%s\n",    T_CYAN,              T_END  );
     printf(" %s|  %c  Exit                                               |%s\n",   T_CYAN, M_EXIT,      T_END  );
     printf(" %s+--------------------------------------------------------+%s\n\n",  T_CYAN,              T_END  );
 }
 
-void display_documents(char documents[MAX_DOCS][MAX_DOC_BUFFER]){
+void show_documents(char documents[MAX_DOCS][MAX_DOC_BUFFER]){
     printf(" %s+-------------+----------------+------+------------------+%s\n", T_DARK, T_END);
     printf(" %s| array       | address        | char | value            |%s\n", T_DARK, T_END);
     printf(" %s+-------------+----------------+------+------------------+%s\n", T_DARK, T_END);  
@@ -44,7 +56,7 @@ void display_documents(char documents[MAX_DOCS][MAX_DOC_BUFFER]){
     printf(" %s+-------------+----------------+------+------------------+%s\n\n", T_DARK, T_END);
 }
 
-void display_stats(char documents[MAX_DOCS][MAX_DOC_BUFFER]){
+void show_stats(char documents[MAX_DOCS][MAX_DOC_BUFFER]){
     unsigned int docs = 0, rows = 0, words = 0, chars = 0;
     unsigned char chr, prev = '\0';
     printf(" %s+--------------------------------------------------------+%s\n", T_DARK, T_END);
@@ -65,7 +77,7 @@ void display_stats(char documents[MAX_DOCS][MAX_DOC_BUFFER]){
     printf(" %s+--------------------------------------------------------+%s\n\n", T_DARK, T_END);
 }
 
-void display_tfidf(float token[MAX_DOCS][MAX_DOC_TOKENS][SCHEMA], char document[MAX_DOCS][MAX_DOC_BUFFER]){
+void show_tfidf(float token[MAX_DOCS][MAX_DOC_TOKENS][SCHEMA], char document[MAX_DOCS][MAX_DOC_BUFFER]){
     printf(" %s+-----+------+----------------------+---------+----------+------------+-----------+--------------+------------+------------+%s\n", T_DARK, T_END);
     printf(" %s| Doc | Id   | Token                | Repeats | Doc Size | TF         | Corp Size | Seen in Docs | IDF        | TF/IDF     |%s\n", T_DARK, T_END);
     printf(" %s+-----+------+----------------------+---------+----------+------------+-----------+--------------+------------+------------+%s\n", T_DARK, T_END);

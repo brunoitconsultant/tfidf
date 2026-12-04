@@ -1,4 +1,4 @@
-#include <stdio.h>
+#include <stdio.h>          //Id like to remove this, maybe pass it upstream to main?
 #include <math.h>
 #include "tfidf.h"
 #include "utils.h"
