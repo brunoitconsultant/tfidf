@@ -1,5 +1,6 @@
 #ifndef TFIDF_H
 #define TFIDF_H
+#include "utils.h"
 
 #define MAX_DOCS            3
 #define MAX_DOC_BUFFER      150000000
@@ -23,5 +24,5 @@ enum token {
 
 extern char                 document[MAX_DOCS][MAX_DOC_BUFFER];
 extern float                token   [MAX_DOCS][MAX_DOC_TOKENS][SCHEMA];
-void                        upload  (char input[MAX_DOC_BUFFER], char method);
+void                        upload  (char input[MAX_DOC_BUFFER], unsigned short id);
 #endif

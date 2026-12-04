@@ -31,7 +31,6 @@ Usefull commands
 
 
 
-
-- Review data sizes (all over the place)
-- Refactor TFIDF, simply internal logic
-- Create macros (!?) as a shorhand for datatypes (ie: unsigned long: ui8)
+GOALS:
+    - Review data sizes (all over the place)
+    - Refactor TFIDF, simply internal logic
