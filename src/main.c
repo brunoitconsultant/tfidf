@@ -1,20 +1,18 @@
-#include <stdio.h>
 #include "ui.h"
 #include "tfidf.h"
 
-char menu(void);
+static char data[MAX_DOC_BUFFER];
 
 int main(void) {
-    char choice;
-
     while(1){
-        choice = menu();
+        char choice = menu();
         if      (   choice     == M_EXIT    )   return 0;
         else if (
                     choice     == M_DOC_1 
                     || choice  == M_DOC_2 
                     || choice  == M_DOC_3){ 
-                                                upload          (choice); show_tfidf(token, document);}
+                                                read            (data);     
+                                                upload          (data, choice); }
         else if (   choice     == M_STATS   )   show_stats      (document);
         else if (   choice     == M_DOCS    )   show_documents  (document);
         else if (   choice     == M_TFIDF   )   show_tfidf      (token, document);
@@ -22,9 +20,3 @@ int main(void) {
     }
 }
 
-char menu(void){
-    char t, choice;
-    show_menu();
-    while((t = getchar()) != '\n') { choice = t; printf("\033[1A\r\033[K"); }
-    return choice;
-}

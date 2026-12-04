@@ -32,8 +32,6 @@ Usefull commands
 
 
 
-- Dependencies (low-level vs high-level modules)
-- Include interface safeguards
-- Encapsulation (exposing only the minimum)
 - Review data sizes (all over the place)
+- Refactor TFIDF, simply internal logic
 - Create macros (!?) as a shorhand for datatypes (ie: unsigned long: ui8)
