@@ -15,7 +15,15 @@
 
 unsigned int pos, page = 1;
 
-void show_menu(){
+void read_document(char output[MAX_DOC_BUFFER]){
+    char c;
+    unsigned int i = 0;
+    while((c = getchar()) != EOF) if((i + 1) < MAX_DOC_BUFFER) output[i++] = c;
+    output[i] = '\0';
+    clearerr(stdin);
+}
+
+char menu(){
     printf(" %s+--------------------------------------------------------+%s" "\n", T_CYAN,              T_END  );
     printf(" %s| Pick one of the following operations:                  |%s\n",    T_CYAN,              T_END  );
     printf(" %s+--------------------------------------------------------+%s\n",    T_CYAN,              T_END  );
@@ -28,7 +36,10 @@ void show_menu(){
     printf(" %s|  %c. Show TF / IDF                                      |%s\n",   T_CYAN, M_TFIDF,     T_END  );
     printf(" %s|  ------------------------------------------------------|%s\n",    T_CYAN,              T_END  );
     printf(" %s|  %c  Exit                                               |%s\n",   T_CYAN, M_EXIT,      T_END  );
-    printf(" %s+--------------------------------------------------------+%s\n\n",  T_CYAN,              T_END  );
+    printf(" %s+--------------------------------------------------------+%s\n\n",  T_CYAN,              T_END  ); 
+    char t, c;
+    while((t = getchar()) != '\n') { c = t; printf("\033[1A\r\033[K"); }
+    return c;
 }
 
 void show_documents(char documents[MAX_DOCS][MAX_DOC_BUFFER]){

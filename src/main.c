@@ -1,10 +1,8 @@
-#include <stdio.h>
 #include "ui.h"
 #include "tfidf.h"
 
-char menu(void);
-
 int main(void) {
+    char data[1000];
     char choice;
 
     while(1){
@@ -14,7 +12,7 @@ int main(void) {
                     choice     == M_DOC_1 
                     || choice  == M_DOC_2 
                     || choice  == M_DOC_3){ 
-                                                upload          (choice); show_tfidf(token, document);}
+                                                read_document   (data);     upload(data, choice); show_tfidf(token, document);}
         else if (   choice     == M_STATS   )   show_stats      (document);
         else if (   choice     == M_DOCS    )   show_documents  (document);
         else if (   choice     == M_TFIDF   )   show_tfidf      (token, document);
@@ -22,9 +20,3 @@ int main(void) {
     }
 }
 
-char menu(void){
-    char t, choice;
-    show_menu();
-    while((t = getchar()) != '\n') { choice = t; printf("\033[1A\r\033[K"); }
-    return choice;
-}

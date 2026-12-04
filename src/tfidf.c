@@ -1,4 +1,3 @@
-#include <stdio.h>          //Id like to remove this, maybe pass it upstream to main?
 #include <math.h>
 #include "tfidf.h"
 #include "utils.h"
@@ -10,19 +9,13 @@ static void     hashing     (char content[MAX_DOC_BUFFER], float token[MAX_DOC_T
 static void     tf          (float token[MAX_DOC_TOKENS][SCHEMA]);
 static void     compute_idf (float token[MAX_DOCS][MAX_DOC_TOKENS][SCHEMA]);
 
-int upload(char method){
-    char c;
+void upload(char input[MAX_DOC_BUFFER], char method){
     unsigned short id = method - '1';
     unsigned int i = 0;
-
-    while((c = getchar()) != EOF) if((i + 1) < MAX_DOC_BUFFER) document[id][i++] = c;
-
-    document[id][i] = '\0';
-    clearerr(stdin);
-
+    for(; i < MAX_DOC_BUFFER && input[i] != '\0'; i++) document[id][i] = input[i];
+    document[id][++i] = '\0';
     extract     (document[id], id);
     compute_idf (token);
-    return i;
 }
 
 static int extract(char content[MAX_DOC_BUFFER], unsigned short doc){
