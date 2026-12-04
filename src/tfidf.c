@@ -1,4 +1,4 @@
-#include <stdio.h>
+#include <stdio.h>          //Id like to remove this, maybe pass it upstream to main?
 #include <math.h>
 #include "tfidf.h"
 #include "utils.h"
@@ -55,7 +55,7 @@ static void hashing(char content[MAX_DOC_BUFFER], float token[MAX_DOC_TOKENS][SC
         char word[100] = { '\0' };
         unsigned short chr = 0;
         for(unsigned int c = token[t][BYTE_OFFSET]; c < (token[t][BYTE_OFFSET] + token[t][LENGTH]); c++) word[chr++] = content[c];
-        token[t][HASH] = djb2(word);
+        token[t][HASH] = djb2(word, 65000);
     }
 }
 
@@ -76,7 +76,7 @@ static void compute_idf(float token[MAX_DOCS][MAX_DOC_TOKENS][SCHEMA]){
         for(unsigned int t = 0; t < (MAX_DOC_TOKENS - 1) && token[doc][t][LENGTH] != '\0'; t++){
             char tdoc[100] = { '\0' };
             itoa(token[doc][t][DOC], tdoc);
-            unsigned int hash = djb2(tdoc);
+            unsigned int hash = djb2(tdoc, 65000);
             unique_docs[hash % MAX_DOCS] = hash;
         }
     } 
@@ -92,16 +92,16 @@ static void compute_idf(float token[MAX_DOCS][MAX_DOC_TOKENS][SCHEMA]){
 
             char tdoc[100] = { '\0' };
             itoa(token[doc][t][DOC], tdoc);
-            unsigned int hash = djb2(tdoc);
+            unsigned int hash = djb2(tdoc, 65000);
 
             char tkey  [50]    = { '\0' }; 
             char thash [50]    = { '\0' };
             itoa(token[doc][t][DOC], tkey);
-            concat((char[]){ '_', '\0' }, tkey);
+            concat((char[]){ '_', '\0' }, tkey, 65000);
             itoa(token[doc][t][HASH], thash);
-            concat(thash, tkey);
+            concat(thash, tkey, 65000);
 
-            hash = djb2(tkey);    
+            hash = djb2(tkey, 65000); 
 
             unsigned short id = (hash % 500);
             while(unique_term_docs[id][0] > 0 && unique_term_docs[id][1] != token[doc][t][HASH]){ id++; }
