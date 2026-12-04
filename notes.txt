@@ -30,7 +30,6 @@ Usefull commands
 ##############################################################################################################################
 
 
-
 GOALS:
     - Review data sizes (all over the place)
     - Refactor TFIDF, simply internal logic
