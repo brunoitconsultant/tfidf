@@ -12,7 +12,8 @@ int main(void) {
                     || choice  == M_DOC_2 
                     || choice  == M_DOC_3){ 
                                                 read            (data);     
-                                                upload          (data, choice); }
+                                                upload          (data, choice); 
+                                                show_stats      (document); }
         else if (   choice     == M_STATS   )   show_stats      (document);
         else if (   choice     == M_DOCS    )   show_documents  (document);
         else if (   choice     == M_TFIDF   )   show_tfidf      (token, document);
