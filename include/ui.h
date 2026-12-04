@@ -1,7 +1,7 @@
 #ifndef UI_H
 #define UI_H
+#include "common.h"
 #include "tfidf.h"
-#include "utils.h"
 
 enum menu {
     M_SHOW              = '0'

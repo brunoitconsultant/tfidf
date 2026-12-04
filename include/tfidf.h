@@ -1,6 +1,6 @@
 #ifndef TFIDF_H
 #define TFIDF_H
-#include "utils.h"
+#include "common.h"
 
 #define MAX_DOCS            3
 #define MAX_DOC_BUFFER      150000000
