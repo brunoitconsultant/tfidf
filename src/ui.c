@@ -15,7 +15,7 @@
 
 unsigned int pos, page = 1;
 
-void read_document(char output[MAX_DOC_BUFFER]){
+void read(char output[MAX_DOC_BUFFER]){
     char c;
     unsigned int i = 0;
     while((c = getchar()) != EOF) if((i + 1) < MAX_DOC_BUFFER) output[i++] = c;

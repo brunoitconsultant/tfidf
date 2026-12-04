@@ -1,18 +1,18 @@
 #include "ui.h"
 #include "tfidf.h"
 
-int main(void) {
-    char data[1000];
-    char choice;
+static char data[MAX_DOC_BUFFER];
 
+int main(void) {
     while(1){
-        choice = menu();
+        char choice = menu();
         if      (   choice     == M_EXIT    )   return 0;
         else if (
                     choice     == M_DOC_1 
                     || choice  == M_DOC_2 
                     || choice  == M_DOC_3){ 
-                                                read_document   (data);     upload(data, choice); show_tfidf(token, document);}
+                                                read            (data);     
+                                                upload          (data, choice); }
         else if (   choice     == M_STATS   )   show_stats      (document);
         else if (   choice     == M_DOCS    )   show_documents  (document);
         else if (   choice     == M_TFIDF   )   show_tfidf      (token, document);
