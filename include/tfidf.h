@@ -22,7 +22,7 @@ enum token {
     , SCHEMA                = 12        //          # Fields
 };
 
-extern char                 document[MAX_DOCS][MAX_DOC_BUFFER];
-extern float                token   [MAX_DOCS][MAX_DOC_TOKENS][SCHEMA];
-void                        upload  (char input[MAX_DOC_BUFFER], unsigned short id);
+extern c8                   document    [MAX_DOCS][MAX_DOC_BUFFER];
+extern f32                  token       [MAX_DOCS][MAX_DOC_TOKENS][SCHEMA];
+void                        upload      (c8 input[MAX_DOC_BUFFER], u16 id);
 #endif

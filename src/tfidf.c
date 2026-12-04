@@ -1,26 +1,25 @@
 #include <math.h>
 #include "tfidf.h"
-#include "utils.h"
 
-char            document    [MAX_DOCS][MAX_DOC_BUFFER] = { { '\0' } };
-float           token       [MAX_DOCS][MAX_DOC_TOKENS][SCHEMA] = { { { '\0' } } };
-static int      extract     (char content[MAX_DOC_BUFFER], unsigned short doc);
-static void     hashing     (char content[MAX_DOC_BUFFER], float token[MAX_DOC_TOKENS][SCHEMA]);
-static void     tf          (float token[MAX_DOC_TOKENS][SCHEMA]);
-static void     compute_idf (float token[MAX_DOCS][MAX_DOC_TOKENS][SCHEMA]);
+c8              document    [MAX_DOCS][MAX_DOC_BUFFER] = { { '\0' } };
+f32             token       [MAX_DOCS][MAX_DOC_TOKENS][SCHEMA] = { { { '\0' } } };
+static u16      extract     (c8 content[MAX_DOC_BUFFER], u16 doc);
+static void     hashing     (c8 content[MAX_DOC_BUFFER], f32 token[MAX_DOC_TOKENS][SCHEMA]);
+static void     tf          (f32 token[MAX_DOC_TOKENS][SCHEMA]);
+static void     compute_idf (f32 token[MAX_DOCS][MAX_DOC_TOKENS][SCHEMA]);
 
-void upload(char input[MAX_DOC_BUFFER], unsigned short id){
-    unsigned int i = 0;
+void upload(c8 input[MAX_DOC_BUFFER], u16 id){
+    u32 i = 0;
     for(; i < MAX_DOC_BUFFER && input[i] != '\0'; i++) document[id][i] = input[i];
     document[id][++i] = '\0';
     extract     (document[id], id);
     compute_idf (token);
 }
 
-static int extract(char content[MAX_DOC_BUFFER], unsigned short doc){
-    unsigned char chr, prev = '\0';
-    unsigned int seq = 0;
-    for(unsigned int i = 0; ((chr = content[i]) != '\0'); i++){
+static u16 extract(c8 content[MAX_DOC_BUFFER], u16 doc){
+    c8 chr, prev = '\0';
+    u32 seq = 0;
+    for(u32 i = 0; ((chr = content[i]) != '\0'); i++){
         if(
             ((chr >= 'A' && chr <= 'Z') || (chr >= 'a' && chr <= 'z') || (chr >= '0' && chr <= '9'))
             && ((prev < '0' || (prev > '9' && prev < 'A') || ((prev > 'Z' && prev < 'a') && prev > 'z')))
@@ -42,60 +41,60 @@ static int extract(char content[MAX_DOC_BUFFER], unsigned short doc){
     return 0;
 }
 
-static void hashing(char content[MAX_DOC_BUFFER], float token[MAX_DOC_TOKENS][SCHEMA]){ 
-    for(unsigned int t = 0; t < MAX_DOC_TOKENS && token[t][LENGTH] != '\0'; t++){
-        char word[100] = { '\0' };
-        unsigned short chr = 0;
-        for(unsigned int c = token[t][BYTE_OFFSET]; c < (token[t][BYTE_OFFSET] + token[t][LENGTH]); c++) word[chr++] = content[c];
+static void hashing(c8 content[MAX_DOC_BUFFER], f32 token[MAX_DOC_TOKENS][SCHEMA]){ 
+    for(u32 t = 0; t < MAX_DOC_TOKENS && token[t][LENGTH] != '\0'; t++){
+        c8 word[100] = { '\0' };
+        u16 chr = 0;
+        for(u32 c = token[t][BYTE_OFFSET]; c < (token[t][BYTE_OFFSET] + token[t][LENGTH]); c++) word[chr++] = content[c];
         token[t][HASH] = djb2(word, 65000);
     }
 }
 
-static void tf(float token[MAX_DOC_TOKENS][SCHEMA]){ 
-    unsigned int max = 0;
-    for(unsigned int t = 0; t < (MAX_DOC_BUFFER - 1) && token[t][LENGTH] != '\0'; t++) max++;
-    for(unsigned int t = 0; t < max; t++){
-        for(unsigned int i = 0; i < max; i++) if(token[t][HASH] == token[i][HASH]) token[t][CNT]++;
+static void tf(f32 token[MAX_DOC_TOKENS][SCHEMA]){ 
+    u32 max = 0;
+    for(u32 t = 0; t < (MAX_DOC_BUFFER - 1) && token[t][LENGTH] != '\0'; t++) max++;
+    for(u32 t = 0; t < max; t++){
+        for(u32 i = 0; i < max; i++) if(token[t][HASH] == token[i][HASH]) token[t][CNT]++;
         token[t][DOC_TOKENS] = max;
         token[t][TF] = token[t][CNT] / max;
     }
 }
 
-static void compute_idf(float token[MAX_DOCS][MAX_DOC_TOKENS][SCHEMA]){
-    int nr_docs = 0; 
-    int unique_docs[MAX_DOCS] = { '\0' };
-    for(unsigned short doc = 0; doc < MAX_DOCS; doc++){    
-        for(unsigned int t = 0; t < (MAX_DOC_TOKENS - 1) && token[doc][t][LENGTH] != '\0'; t++){
-            char tdoc[100] = { '\0' };
+static void compute_idf(f32 token[MAX_DOCS][MAX_DOC_TOKENS][SCHEMA]){
+    u16 nr_docs = 0; 
+    u16 unique_docs[MAX_DOCS] = { '\0' };
+    for(u16 doc = 0; doc < MAX_DOCS; doc++){    
+        for(u32 t = 0; t < (MAX_DOC_TOKENS - 1) && token[doc][t][LENGTH] != '\0'; t++){
+            c8 tdoc[100] = { '\0' };
             itoa(token[doc][t][DOC], tdoc);
-            unsigned int hash = djb2(tdoc, 65000);
+            u32 hash = djb2(tdoc, 65000);
             unique_docs[hash % MAX_DOCS] = hash;
         }
     } 
-    for(unsigned short doc = 0; doc < MAX_DOCS; doc++){
+    for(u16 doc = 0; doc < MAX_DOCS; doc++){
         if(unique_docs[doc] != '\0') nr_docs++;
     }
 
-    unsigned int unique_term_docs[500][3] = { { '\0' } };
-    unsigned int unique_docs_by_term[500][2] = { { '\0' } };
+    u32 unique_term_docs[500][3] = { { '\0' } };
+    u32 unique_docs_by_term[500][2] = { { '\0' } };
    
-    for(unsigned short doc = 0; doc < MAX_DOCS; doc++){    
-        for(unsigned int t = 0; t < (MAX_DOC_TOKENS - 1) && token[doc][t][LENGTH] != '\0'; t++){
+    for(u16 doc = 0; doc < MAX_DOCS; doc++){    
+        for(u32 t = 0; t < (MAX_DOC_TOKENS - 1) && token[doc][t][LENGTH] != '\0'; t++){
 
-            char tdoc[100] = { '\0' };
+            c8 tdoc[100] = { '\0' };
             itoa(token[doc][t][DOC], tdoc);
-            unsigned int hash = djb2(tdoc, 65000);
+            u32 hash = djb2(tdoc, 65000);
 
-            char tkey  [50]    = { '\0' }; 
-            char thash [50]    = { '\0' };
+            c8 tkey  [50]    = { '\0' }; 
+            c8 thash [50]    = { '\0' };
             itoa(token[doc][t][DOC], tkey);
-            concat((char[]){ '_', '\0' }, tkey, 65000);
+            concat((c8[]){ '_', '\0' }, tkey, 65000);
             itoa(token[doc][t][HASH], thash);
             concat(thash, tkey, 65000);
 
             hash = djb2(tkey, 65000); 
 
-            unsigned short id = (hash % 500);
+            u16 id = (hash % 500);
             while(unique_term_docs[id][0] > 0 && unique_term_docs[id][1] != token[doc][t][HASH]){ id++; }
 
             unique_term_docs[id][0] = hash;
@@ -104,10 +103,10 @@ static void compute_idf(float token[MAX_DOCS][MAX_DOC_TOKENS][SCHEMA]){
         }
     }
 
-    for(unsigned int i = 0; i < 500; i++){
+    for(u32 i = 0; i < 500; i++){
         if(unique_term_docs[i][0] != '\0'){
             
-            unsigned short id = (unique_term_docs[i][1] % 500);
+            u16 id = (unique_term_docs[i][1] % 500);
             while(unique_docs_by_term[id][0] > 0 && unique_docs_by_term[id][0] != unique_term_docs[i][1]){ id++; }
 
             unique_docs_by_term[id][0] = unique_term_docs[i][1];
@@ -115,10 +114,10 @@ static void compute_idf(float token[MAX_DOCS][MAX_DOC_TOKENS][SCHEMA]){
         }
     }
    
-    for(unsigned short doc = 0; doc < MAX_DOCS; doc++){
-        for(unsigned int t = 0; t < (MAX_DOC_TOKENS - 1) && token[doc][t][LENGTH] != '\0'; t++){
-            unsigned int bk_cnt = 0;
-            for(unsigned int i = 0; i < 500; i++){ 
+    for(u16 doc = 0; doc < MAX_DOCS; doc++){
+        for(u32 t = 0; t < (MAX_DOC_TOKENS - 1) && token[doc][t][LENGTH] != '\0'; t++){
+            u32 bk_cnt = 0;
+            for(u32 i = 0; i < 500; i++){ 
                 if(unique_docs_by_term[i][0] == token[doc][t][HASH]) { 
                     bk_cnt = unique_docs_by_term[i][1];
                     break; 

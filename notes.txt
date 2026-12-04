@@ -31,5 +31,6 @@ Usefull commands
 
 
 GOALS:
-    - Review data sizes (all over the place)
-    - Refactor TFIDF, simply internal logic
+    - Refactor TFIDF:
+        - simply internal logic
+        - review data sizes (all over the place)

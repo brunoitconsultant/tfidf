@@ -14,9 +14,9 @@ enum menu {
     , M_EXIT            = '9'
 };
 
-char menu               ();
-void read               (char   output[MAX_DOC_BUFFER]);
-void show_documents     (char   documents   [MAX_DOCS][MAX_DOC_BUFFER]);
-void show_stats         (char   documents   [MAX_DOCS][MAX_DOC_BUFFER]);
-void show_tfidf         (float  tokens      [MAX_DOCS][MAX_DOC_TOKENS][SCHEMA], char document[MAX_DOCS][MAX_DOC_BUFFER]);
+c8 menu                 ();
+void read               (c8     output      [MAX_DOC_BUFFER]                                                            );
+void show_documents     (c8     documents   [MAX_DOCS][MAX_DOC_BUFFER]                                                  );
+void show_stats         (c8     documents   [MAX_DOCS][MAX_DOC_BUFFER]                                                  );
+void show_tfidf         (f32    tokens      [MAX_DOCS][MAX_DOC_TOKENS][SCHEMA], c8 document[MAX_DOCS][MAX_DOC_BUFFER]   );
 #endif
