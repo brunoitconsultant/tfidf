@@ -18,6 +18,7 @@ Usefull commands
     gh auth login                                                               /* login to GitHub (sudo apt install gh)    */
 
     gh pr create --title "<<title>>" --body "<<body>>"                          /* create a pull request                    */
+    gh pr merge <<id>> --squash --auto --delete-branch                          /* auto merge the pull request and cleanup  */
 
     git checkout main ;
       git branch -d <<branch>> ;
@@ -31,4 +32,8 @@ Usefull commands
 
 
 
-
+- Dependencies (low-level vs high-level modules)
+- Include interface safeguards
+- Encapsulation (exposing only the minimum)
+- Review data sizes (all over the place)
+- Create macros (!?) as a shorhand for datatypes (ie: unsigned long: ui8)
