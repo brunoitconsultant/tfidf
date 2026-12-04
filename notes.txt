@@ -33,6 +33,7 @@ Usefull commands
 
 
 - Dependencies (low-level vs high-level modules)
+    > remove the dependency in tfidf with stdio
 - Include interface safeguards
 - Encapsulation (exposing only the minimum)
 - Review data sizes (all over the place)
