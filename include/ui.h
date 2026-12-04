@@ -1,3 +1,6 @@
+#ifndef UI_H
+#define UI_H
+
 #include "tfidf.h"
 
 enum menu {
@@ -16,3 +19,4 @@ void read_document      (char   output[MAX_DOC_BUFFER]);
 void show_documents     (char   documents   [MAX_DOCS][MAX_DOC_BUFFER]);
 void show_stats         (char   documents   [MAX_DOCS][MAX_DOC_BUFFER]);
 void show_tfidf         (float  tokens      [MAX_DOCS][MAX_DOC_TOKENS][SCHEMA], char document[MAX_DOCS][MAX_DOC_BUFFER]);
+#endif
