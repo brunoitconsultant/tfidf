@@ -9,8 +9,7 @@ static void     hashing     (char content[MAX_DOC_BUFFER], float token[MAX_DOC_T
 static void     tf          (float token[MAX_DOC_TOKENS][SCHEMA]);
 static void     compute_idf (float token[MAX_DOCS][MAX_DOC_TOKENS][SCHEMA]);
 
-void upload(char input[MAX_DOC_BUFFER], char method){
-    unsigned short id = method - '1';
+void upload(char input[MAX_DOC_BUFFER], unsigned short id){
     unsigned int i = 0;
     for(; i < MAX_DOC_BUFFER && input[i] != '\0'; i++) document[id][i] = input[i];
     document[id][++i] = '\0';
