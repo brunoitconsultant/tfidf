@@ -40,10 +40,12 @@ static void tf(c8 data[MAX_DOC_BUFFER], u16 docid){
         token[docid][i][HASH] = djb2(word, 65000);
         token[docid][i][DOC_TOKENS] = cnt;
     }
-    for(u32 t = 0; t < cnt; t++){
-        for(u32 i = 0; i < cnt; i++) if(token[docid][t][HASH] == token[docid][i][HASH]) token[docid][t][CNT]++;
-        token[docid][t][TF] = token[docid][t][CNT] / cnt;
-    }
+    for(u32 t = 0; t < token[docid][t][DOC_TOKENS]; t++)
+        for(u32 i = 0; i < token[docid][t][DOC_TOKENS]; i++)
+            if(token[docid][t][HASH] == token[docid][i][HASH]){
+                token[docid][t][CNT]++;
+                token[docid][t][TF] = token[docid][t][CNT] / token[docid][t][DOC_TOKENS];
+            }
 }
 
 static void idf(f32 token[MAX_DOCS][MAX_DOC_TOKENS][SCHEMA]){
