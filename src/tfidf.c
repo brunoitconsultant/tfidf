@@ -49,18 +49,6 @@ static void tf(c8 data[MAX_DOC_BUFFER], u16 docid){
 }
 
 static void idf(f32 token[MAX_DOCS][MAX_DOC_TOKENS][SCHEMA]){
-    u16 nr_docs = 0; 
-    u16 unique_docs[MAX_DOCS] = { '\0' };
-    for(u16 doc = 0; doc < MAX_DOCS; doc++){    
-        for(u32 t = 0; token[doc][t][LENGTH] != '\0'; t++){
-            c8 tdoc[100] = { '\0' };
-            itoa(token[doc][t][DOC], tdoc);
-            u32 hash = djb2(tdoc, 65000);
-            unique_docs[hash % MAX_DOCS] = hash;
-        }
-    } 
-    for(u16 doc = 0; doc < MAX_DOCS; doc++) if(unique_docs[doc] != '\0') nr_docs++;
-
     u32 unique_term_docs[500][3] = { { '\0' } };
     u32 unique_docs_by_term[500][2] = { { '\0' } };
    
@@ -110,7 +98,7 @@ static void idf(f32 token[MAX_DOCS][MAX_DOC_TOKENS][SCHEMA]){
                 } 
             } 
             token[doc][t][DOC_FREQ] = bk_cnt;
-            token[doc][t][DOC_CNT] = nr_docs;
+            token[doc][t][DOC_CNT] = MAX_DOCS;      /* this needs to be dynamic*/
             token[doc][t][IDF] = log(token[doc][t][DOC_CNT] / token[doc][t][DOC_FREQ]);
             token[doc][t][TFIDF] = token[doc][t][TF] * token[doc][t][IDF];
         }
