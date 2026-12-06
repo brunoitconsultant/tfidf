@@ -24,5 +24,6 @@ enum token {
 
 extern c8                   document    [MAX_DOCS][MAX_DOC_BUFFER];
 extern f32                  token       [MAX_DOCS][MAX_DOC_TOKENS][SCHEMA];
-void                        upload      (c8 input[MAX_DOC_BUFFER], u16 id);
+void                        upload      (c8 input[MAX_DOC_BUFFER], u16 id           );
+void                        idf         (f32 token[MAX_DOCS][MAX_DOC_TOKENS][SCHEMA]);
 #endif

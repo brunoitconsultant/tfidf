@@ -6,7 +6,6 @@ f32             token           [MAX_DOCS][MAX_DOC_TOKENS][SCHEMA]  = { { { '\0'
 static          u32 doc_terms   [MAX_DOC_TOKENS][2] = { { '\0' } };
 static          u32 term_cnt    [MAX_DOC_TOKENS][2] = { { '\0' } };
 static void     tf              (c8 data[MAX_DOC_BUFFER],           u16 docid           );
-static void     idf             (f32 token[MAX_DOCS][MAX_DOC_TOKENS][SCHEMA]            );
 static void     clear           (                                                       );
 static u32      doc_freq        (f32 hash                                               );
 static u8       doc_cnt         (                                                       );
@@ -16,7 +15,6 @@ void upload(c8 data[MAX_DOC_BUFFER], u16 docid){
     for(i = 0; i < MAX_DOC_BUFFER && data[i] != '\0'; i++) document[docid][i] = data[i];
     document[docid][++i] = '\0';
     tf      (document[docid], docid);    
-    idf     (token);
 }
 
 static void tf(c8 data[MAX_DOC_BUFFER], u16 docid){
@@ -53,7 +51,7 @@ static void tf(c8 data[MAX_DOC_BUFFER], u16 docid){
             }
 }
 
-static void idf(f32 token[MAX_DOCS][MAX_DOC_TOKENS][SCHEMA]){
+void idf(f32 token[MAX_DOCS][MAX_DOC_TOKENS][SCHEMA]){
     clear();
     for(u16 doc = 0; doc < MAX_DOCS; doc++){    
         for(u32 t = 0; token[doc][t][LENGTH] != '\0'; t++){

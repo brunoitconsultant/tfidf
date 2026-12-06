@@ -40,7 +40,3 @@ unsigned int    u32     4 bytes:    0                   > 4'294'967'295         
 
 ##############################################################################################################################
 
-GOALS:
-    - Refactor TFIDF:
-        - simply internal logic
-        - review data sizes (all over the place)
