@@ -5,6 +5,7 @@ c8              document        [MAX_DOCS][MAX_DOC_BUFFER]          = { { '\0' }
 f32             token           [MAX_DOCS][MAX_DOC_TOKENS][SCHEMA]  = { { { '\0' } }    };
 static void     tf              (c8 data[MAX_DOC_BUFFER],           u16 docid           );
 static void     idf             (f32 token[MAX_DOCS][MAX_DOC_TOKENS][SCHEMA]            );
+static u8       doc_cnt         (                                                       );
 
 void upload(c8 data[MAX_DOC_BUFFER], u16 docid){
     u32 i;
@@ -98,9 +99,16 @@ static void idf(f32 token[MAX_DOCS][MAX_DOC_TOKENS][SCHEMA]){
                 } 
             } 
             token[doc][t][DOC_FREQ] = bk_cnt;
-            token[doc][t][DOC_CNT] = MAX_DOCS;      /* this needs to be dynamic*/
+            token[doc][t][DOC_CNT] = doc_cnt(); 
             token[doc][t][IDF] = log(token[doc][t][DOC_CNT] / token[doc][t][DOC_FREQ]);
             token[doc][t][TFIDF] = token[doc][t][TF] * token[doc][t][IDF];
         }
     }
 }
+
+u8 doc_cnt(){
+    u8 cnt = 0;
+    for(u8 i = 0; i < MAX_DOCS; i++) if(document[i][0] != '\0') cnt++;
+    return cnt;
+}
+
