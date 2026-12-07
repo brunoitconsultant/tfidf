@@ -5,6 +5,9 @@ Usefull commands
     https://www.cc4e.com/                                                       /* the C programming language               */
     https://www.youtube.com/watch?v=PaPN51Mm5qQ&t=21376s                        /* video                                    */
 
+    git remote set-url origin https://github.com/brunoitconsultant/<<repo>>.git /* pointing to a new repo (if renamed)      */
+    git remote -v                                                               /* verify where poiting currently           */
+
     git fetch ; git pull                                                        /* update current branch from git (remote)  */
 
     git add . ; git commit -m "<<message>>" ; git push                          /* update git from local                    */
