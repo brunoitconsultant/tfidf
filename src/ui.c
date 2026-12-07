@@ -3,7 +3,7 @@
 
 #define MAX_PAGESIZE        40
 
-#define T_CYAN              "\033[44m\033[37m"
+#define T_ORANGE            "\033[48;5;172m"
 #define T_DARK              "\033[38;5;51;48;5;234m"
 #define T_END               "\033[0m"
 #define T_CHAR_CR           "\xE2\x86\xB5"
@@ -24,19 +24,17 @@ void read(c8 output[MAX_DOC_BUFFER]){
 }
 
 c8 menu(){
-    printf(" %s+--------------------------------------------------------+%s" "\n", T_CYAN,              T_END  );
-    printf(" %s| Pick one of the following operations:                  |%s\n",    T_CYAN,              T_END  );
-    printf(" %s+--------------------------------------------------------+%s\n",    T_CYAN,              T_END  );
-    printf(" %s|  %c. Upload Doc 1                                       |%s\n",   T_CYAN, M_DOC_1,     T_END  );
-    printf(" %s|  %c. Upload Doc 2                                       |%s\n",   T_CYAN, M_DOC_2,     T_END  );
-    printf(" %s|  %c. Upload Doc 3                                       |%s\n",   T_CYAN, M_DOC_3,     T_END  );
-    printf(" %s|  ------------------------------------------------------|%s\n",    T_CYAN,              T_END  );
-    printf(" %s|  %c. Show Statistics                                    |%s\n",   T_CYAN, M_STATS,     T_END  );
-    printf(" %s|  %c. Show Documents                                     |%s\n",   T_CYAN, M_DOCS,      T_END  );
-    printf(" %s|  %c. Show TF / IDF                                      |%s\n",   T_CYAN, M_TFIDF,     T_END  );
-    printf(" %s|  ------------------------------------------------------|%s\n",    T_CYAN,              T_END  );
-    printf(" %s|  %c  Exit                                               |%s\n",   T_CYAN, M_EXIT,      T_END  );
-    printf(" %s+--------------------------------------------------------+%s\n\n",  T_CYAN,              T_END  ); 
+    printf(" %s+--------------------------------------------------------+%s" "\n", T_ORANGE,            T_END  );
+    printf(" %s| Pick one of the following operations (v2):             |%s\n",    T_ORANGE,            T_END  );
+    printf(" %s+--------------------------------------------------------+%s\n",    T_ORANGE,            T_END  );
+    printf(" %s|  %c. Upload Docs                                        |%s\n",   T_ORANGE, M_DOC_1,   T_END  );
+    printf(" %s|  ------------------------------------------------------|%s\n",    T_ORANGE,            T_END  );
+    printf(" %s|  %c. Show Statistics                                    |%s\n",   T_ORANGE, M_STATS,   T_END  );
+    printf(" %s|  %c. Show Documents                                     |%s\n",   T_ORANGE, M_DOCS,    T_END  );
+    printf(" %s|  %c. Show TF / IDF                                      |%s\n",   T_ORANGE, M_TFIDF,   T_END  );
+    printf(" %s|  ------------------------------------------------------|%s\n",    T_ORANGE,            T_END  );
+    printf(" %s|  %c  Exit                                               |%s\n",   T_ORANGE, M_EXIT,    T_END  );
+    printf(" %s+--------------------------------------------------------+%s\n\n",  T_ORANGE,            T_END  ); 
     c8 t, c;
     while((t = getchar()) != '\n') { c = t; printf("\033[1A\r\033[K"); }
     return c;
