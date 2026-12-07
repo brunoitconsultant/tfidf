@@ -9,9 +9,7 @@ s32 main(void) {
         c8      choice = menu();
         if      (   choice     == M_EXIT    )   return 0;
         else if (
-                    choice     == M_DOC_1 
-                    || choice  == M_DOC_2 
-                    || choice  == M_DOC_3   ){ 
+                    choice     == M_DOC_1   ){ 
                                                 read            (data);     
                                                 upload          (data, choice - '1'); 
                                                 show_stats      (document);}
