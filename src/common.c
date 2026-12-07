@@ -24,7 +24,7 @@ void itoa(u32 input, c8 output[]){
     output[++x] = '\0';
 }
 
-u32 djb2(c8 input[], u32 length){
+u32 djb2(c8 input[], u32 length){   //aiming to refactro this now
     u32 hash = 5381;
     for(u32 i = 0; i < length && input[i] != '\0'; i++) hash = ((hash << 5) + hash) + input[i];
     return hash;
