@@ -43,3 +43,5 @@ unsigned int    u32     4 bytes:    0                   > 4'294'967'295         
 
 ##############################################################################################################################
 
+GOALS:
+    - refactor the solution to leverage pointers and structs instead
