@@ -2,9 +2,9 @@
 #define TFIDF_H
 #include "common.h"
 
-#define MAX_DOCS            3
-#define MAX_DOC_BUFFER      150000000
-#define MAX_DOC_TOKENS      20000000
+#define MAX_DOCS            30
+#define MAX_DOC_BUFFER      600000
+#define MAX_DOC_TOKENS      160000
 
 enum token {
     TOKEN                   = 0         // Token:   (auto) sequence ID

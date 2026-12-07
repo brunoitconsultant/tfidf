@@ -6,7 +6,6 @@ f32             token           [MAX_DOCS][MAX_DOC_TOKENS][SCHEMA]  = { { { '\0'
 static          u32 doc_terms   [MAX_DOC_TOKENS][2] = { { '\0' } };
 static          u32 term_cnt    [MAX_DOC_TOKENS][2] = { { '\0' } };
 static void     tf              (c8 data[MAX_DOC_BUFFER],           u16 docid           );
-static void     clear           (                                                       );
 static u32      doc_freq        (f32 hash                                               );
 static u8       doc_cnt         (                                                       );
 
@@ -52,7 +51,7 @@ static void tf(c8 data[MAX_DOC_BUFFER], u16 docid){
 }
 
 void idf(f32 token[MAX_DOCS][MAX_DOC_TOKENS][SCHEMA]){
-    clear();
+    for(u32 i = 0; i < MAX_DOC_TOKENS; i++) { term_cnt[i][1] = '\0'; }
     for(u16 doc = 0; doc < MAX_DOCS; doc++){    
         for(u32 t = 0; token[doc][t][LENGTH] != '\0'; t++){
             c8 tkey  [50]    = { '\0' }; 
@@ -70,33 +69,23 @@ void idf(f32 token[MAX_DOCS][MAX_DOC_TOKENS][SCHEMA]){
             doc_terms[id][1] = token[doc][t][HASH];
         }
     }
-
-    for(u32 i = 0; i < MAX_DOC_TOKENS; i++){
+    for(u32 i = 0; i < MAX_DOC_TOKENS; i++)
         if(doc_terms[i][0] != '\0'){
             u16 id = (doc_terms[i][1] % MAX_DOC_TOKENS);
             while(term_cnt[id][0] > 0 && term_cnt[id][0] != doc_terms[i][1]){ id++; }
             term_cnt[id][0] = doc_terms[i][1];
             term_cnt[id][1]++;
         }
-    }
-   
-    for(u16 doc = 0; doc < MAX_DOCS; doc++){
+    for(u16 doc = 0; doc < MAX_DOCS; doc++)
         for(u32 t = 0; token[doc][t][LENGTH] != '\0'; t++){
             token[doc][t][DOC_FREQ] = doc_freq(token[doc][t][HASH]);
             token[doc][t][DOC_CNT]  = doc_cnt(); 
             token[doc][t][IDF]      = log(token[doc][t][DOC_CNT] / token[doc][t][DOC_FREQ]);
             token[doc][t][TFIDF]    = token[doc][t][TF] * token[doc][t][IDF];
         }
-    }
-}
-
-static void clear(){
-    for(u32 i = 0; i < MAX_DOC_TOKENS; i++) { doc_terms[i][0] = '\0'; doc_terms[i][1] = '\0'; }
-    for(u32 i = 0; i < MAX_DOC_TOKENS; i++) { term_cnt[i][0] = '\0'; term_cnt[i][1] = '\0'; }
 }
 
 static u32 doc_freq(f32 hash){ u32 ret = 0; for(u32 i = 0; i < MAX_DOC_TOKENS; i++) if(term_cnt[i][0] == hash) { ret = term_cnt[i][1]; } return ret; }
-
 static u8 doc_cnt(){
     u8 cnt = 0;
     for(u8 i = 0; i < MAX_DOCS; i++) if(document[i][0] != '\0') cnt++;
