@@ -20,7 +20,9 @@ Usefull commands
 
     gh auth login                                                               /* login to GitHub (sudo apt install gh)    */
 
-    gh pr create --title "<<title>>" --body "<<body>>"                          /* create a pull request                    */
+    gh pr create --title "<<title>>" --body "<<body>>"                          /* create a pull request (to default branch)*/
+    gh pr create --base <<origin>> --title "<<title>>" --body "<<boddy>>"       /* similar as above, except targeting v2    */
+
     gh pr merge <<id>> --squash --auto --delete-branch                          /* auto merge the pull request and cleanup  */
 
     git checkout main ;
@@ -43,3 +45,5 @@ unsigned int    u32     4 bytes:    0                   > 4'294'967'295         
 
 ##############################################################################################################################
 
+GOALS:
+    - refactor the solution to leverage pointers and structs instead
