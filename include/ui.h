@@ -6,6 +6,8 @@
 enum menu {
     M_SHOW              = '0'
     , M_DOC_1           = '1'
+    , M_DOC_2           = '2'
+    , M_DOC_3           = '3'
     , M_STATS           = '4'
     , M_DOCS            = '5'
     , M_TFIDF           = '6'

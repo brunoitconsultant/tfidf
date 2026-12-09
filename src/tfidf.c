@@ -37,9 +37,9 @@ static void tf(c8 data[MAX_DOC_BUFFER], u16 docid){
     }
     token[docid][cnt][LENGTH] = '\0';
     for(u32 i = 0; token[docid][i][LENGTH] != '\0'; i++){
-        c8 word[100] = { '\0' }; u16 chr = 0;
+        u8 word[100] = { '\0' }; u16 chr = 0;
         for(u32 c = token[docid][i][BYTE_OFFSET]; c < (token[docid][i][BYTE_OFFSET] + token[docid][i][LENGTH]); c++) word[chr++] = data[c];
-        token[docid][i][HASH] = djb2(word, 65000);
+        token[docid][i][HASH] = djb2(word);
         token[docid][i][DOC_TOKENS] = cnt;
     }
     for(u32 t = 0; t < token[docid][t][DOC_TOKENS]; t++)
@@ -54,13 +54,13 @@ void idf(f32 token[MAX_DOCS][MAX_DOC_TOKENS][SCHEMA]){
     for(u32 i = 0; i < MAX_DOC_TOKENS; i++) { term_cnt[i][1] = '\0'; }
     for(u16 doc = 0; doc < MAX_DOCS; doc++){    
         for(u32 t = 0; token[doc][t][LENGTH] != '\0'; t++){
-            c8 tkey  [50]    = { '\0' }; 
-            c8 thash [50]    = { '\0' };
+            u8 tkey  [50]    = { '\0' }; 
+            u8 thash [50]    = { '\0' };
             itoa(token[doc][t][DOC], tkey);
-            concat((c8[]){ '_', '\0' }, tkey, 65000);
+            concat((u8[]){ '_', '\0' }, tkey);
             itoa(token[doc][t][HASH], thash);
-            concat(thash, tkey, 65000);
-            u32 hash = djb2(tkey, 65000); 
+            concat(thash, tkey);
+            u32 hash = djb2(tkey); 
             
             u16 id = (hash % MAX_DOC_TOKENS);
             while(doc_terms[id][0] > 0 && doc_terms[id][1] != token[doc][t][HASH]){ id++; }
