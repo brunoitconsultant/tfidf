@@ -27,7 +27,9 @@ c8 menu(){
     printf(" %s+--------------------------------------------------------+%s" "\n", T_ORANGE,            T_END  );
     printf(" %s| Pick one of the following operations (v2):             |%s\n",    T_ORANGE,            T_END  );
     printf(" %s+--------------------------------------------------------+%s\n",    T_ORANGE,            T_END  );
-    printf(" %s|  %c. Upload Docs                                        |%s\n",   T_ORANGE, M_DOC_1,   T_END  );
+    printf(" %s|  %c. Upload Doc 1                                       |%s\n",   T_ORANGE, M_DOC_1,   T_END  );
+    printf(" %s|  %c. Upload Doc 2                                       |%s\n",   T_ORANGE, M_DOC_2,   T_END  );
+    printf(" %s|  %c. Upload Doc 3                                       |%s\n",   T_ORANGE, M_DOC_3,   T_END  );
     printf(" %s|  ------------------------------------------------------|%s\n",    T_ORANGE,            T_END  );
     printf(" %s|  %c. Show Statistics                                    |%s\n",   T_ORANGE, M_STATS,   T_END  );
     printf(" %s|  %c. Show Documents                                     |%s\n",   T_ORANGE, M_DOCS,    T_END  );
