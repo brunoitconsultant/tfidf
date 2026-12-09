@@ -8,6 +8,8 @@ Usefull commands
     git remote set-url origin https://github.com/brunoitconsultant/<<repo>>.git /* pointing to a new repo (if renamed)      */
     git remote -v                                                               /* verify where poiting currently           */
 
+    git log --oneline --graph --decorate --all -n 15                            /* show a neat log of events in GitHub      */
+
     git fetch ; git pull                                                        /* update current branch from git (remote)  */
 
     git add . ; git commit -m "<<message>>" ; git push                          /* update git from local                    */
