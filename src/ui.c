@@ -8,7 +8,7 @@
 #define T_END               "\033[0m"
 #define T_CHAR_CR           "\xE2\x86\xB5"
 #define T_UP                "\033[1A"
-#define T_HORIZ_ABS         "\033[49G"
+#define T_HORIZ_ABS         "\033[61G"
 #define T_ERASE_LINE        "\033[K"
 #define T_ERASE_LINE_ABOVE  "\033[1A\r\033[K"
 #define T_DOWN              "\033[1B"
@@ -40,23 +40,22 @@ c8 menu(){
 }
 
 void show_docs(const u8 (*docs)[MAX_DOC_BUFFER]){
-    u8 id; u32 pos, page = 1;
+    u8 id; u32 pos, page = 1; c8 t;
     printf(" %s+-------------+----------------+------+------------------+%s\n", T_DARK, T_END);
     printf(" %s| array       | address        | char | value            |%s\n", T_DARK, T_END);
     printf(" %s+-------------+----------------+------+------------------+%s\n", T_DARK, T_END);  
     for(id = 0; id < MAX_DOCS; id++){
         for(pos = 0; pos < (page * MAX_PAGESIZE) && *(*(docs + id) + pos) != '\0'; pos++){
-            printf(" %s| %10d | %-10p | %-4d | %-17s |%s"
+            printf(" %s| %11d | %-10p | %-4d | %-16s |%s"
                 , T_DARK
                 , pos
                 , (void*)&*(*(docs + id) + pos)
                 , *(*(docs + id) + pos)
-                , (*(*(docs + id) + pos) == '\n' ? T_CHAR_CR "                " : (c8[]){ *(*(docs + id) + pos), '\0' })
+                , (*(*(docs + id) + pos) == '\n' ? T_CHAR_CR "               " : (c8[]){ *(*(docs + id) + pos), '\0' })
                 , T_END
             );
             if(pos == (page * MAX_PAGESIZE) - 1){
-                printf(" '+' for more");
-                c8 t;
+                printf(" '+' for more ");
                 while((t = getchar()) != '\n')
                     if(t == '+'){ page++; printf("\r%s%s%s%s\r", T_UP, T_HORIZ_ABS, T_ERASE_LINE, T_DOWN);} else break;
             }else printf("\n");
@@ -66,14 +65,14 @@ void show_docs(const u8 (*docs)[MAX_DOC_BUFFER]){
 }
 
 void show_stats(const u8 (*docs)[MAX_DOC_BUFFER]){
-    u32 doccnt = 0, rows = 0, words = 0, chars = 0;
-    c8 chr, prev = '\0';
+    u32 rows = 0, words = 0, chars = 0, c;
+    u16 id; u8 cnt = 0; c8 chr, prev = '\0';
     printf(" %s+--------------------------------------------------------+%s\n", T_DARK, T_END);
     printf(" %s| Stats                                                  |%s\n", T_DARK, T_END);
     printf(" %s+--------------------------------------------------------+%s\n", T_DARK, T_END);
-    for(u16 id = 0; id < MAX_DOCS; id++){
-        if((*(docs + id))[0] != '\0') doccnt++;
-        for(u32 c = 0; (chr = *(*(docs + id) + c)) != '\0'; c++){
+    for(id = 0; id < MAX_DOCS; id++){
+        if((*(docs + id))[0] != '\0') cnt++;
+        for(c = 0; (chr = *(*(docs + id) + c)) != '\0'; c++){
             if(chr == '\n') rows++; else chars++;
             if(
                 ((chr >= 'A' && chr <= 'Z') || (chr >= 'a' && chr <= 'z') || (chr >= '0' && chr <= '9'))
@@ -82,24 +81,33 @@ void show_stats(const u8 (*docs)[MAX_DOC_BUFFER]){
             prev = chr;
         }
     }
-    printf(" %s| Docs:  %-47d |%s\n %s| Chars: %-47d |%s\n %s| Rows:  %-47d |%s\n %s| Words: %-47d |%s\n", T_DARK, doccnt, T_END, T_DARK, chars, T_END, T_DARK, rows, T_END, T_DARK, words, T_END);
+    printf(" %s| Docs:  %-47d |%s\n %s| Chars: %-47d |%s\n %s| Rows:  %-47d |%s\n %s| Words: %-47d |%s\n", T_DARK, cnt, T_END, T_DARK, chars, T_END, T_DARK, rows, T_END, T_DARK, words, T_END);
     printf(" %s+--------------------------------------------------------+%s\n\n", T_DARK, T_END);
 }
 
-void show_tfidf(const f32 (*token)[MAX_DOC_TOKENS][SCHEMA], const u8 (*docs)[MAX_DOC_BUFFER]){
-    u32 pos, page = 1;
+void show_tfidf(const f32 (*tokens)[MAX_DOC_TOKENS][SCHEMA], const u8 (*docs)[MAX_DOC_BUFFER]){
+    u32 pos, page = 1; u16 doc, i; c8 t;
     printf(" %s+-----+------+----------------------+---------+----------+------------+-----------+--------------+------------+------------+%s\n", T_DARK, T_END);
     printf(" %s| Doc | Id   | Token                | Repeats | Doc Size | TF         | Corp Size | Seen in Docs | IDF        | TF/IDF     |%s\n", T_DARK, T_END);
     printf(" %s+-----+------+----------------------+---------+----------+------------+-----------+--------------+------------+------------+%s\n", T_DARK, T_END);
-    for(u16 doc = 0; doc < MAX_DOCS; doc++){
-        for(pos = 0; pos < (page * MAX_PAGESIZE) && token[doc][pos][LENGTH] != '\0'; pos++){
-            printf(" %s| %3d | %4.0f | ", T_DARK,doc, token[doc][pos][TOKEN]);
-            for(u16 i = token[doc][pos][BYTE_OFFSET]; i < (token[doc][pos][BYTE_OFFSET] + token[doc][pos][LENGTH]); i++){ printf("%c", docs[doc][i]); }
-            for(u16 i = 0; i < (21 - token[doc][pos][LENGTH]); i++){ printf(" "); } printf("|%s", T_END);
-            printf("%s %-7.0f | %-8.0f | %-10.8f | %-9.0f | %-12.0f | %-10.8f | %-10.8f |%s", T_DARK, token[doc][pos][CNT], token[doc][pos][DOC_TOKENS], token[doc][pos][TF], token[doc][pos][DOC_CNT], token[doc][pos][DOC_FREQ], token[doc][pos][IDF], token[doc][pos][TFIDF], T_END);
+    for(doc = 0; doc < MAX_DOCS; doc++){
+        for(pos = 0; pos < (page * MAX_PAGESIZE) && *(*(*(tokens + doc) + pos) + LENGTH) != '\0'; pos++){
+            printf(" %s| %3d | %4.0f | ", T_DARK, doc, *(*(*(tokens + doc) + pos) + TOKEN));
+            for(i = *(*(*(tokens + doc) + pos) + BYTE_OFFSET); i < *(*(*(tokens + doc) + pos) + BYTE_OFFSET) + *(*(*(tokens + doc) + pos) + LENGTH); i++){ printf("%c", *(*(docs + doc) + i)); }
+            for(i = 0; i < (21 - *(*(*(tokens + doc) + pos) + LENGTH)); i++){ printf(" "); } printf("|%s", T_END);
+            printf("%s %-7.0f | %-8.0f | %-10.8f | %-9.0f | %-12.0f | %-10.8f | %-10.8f |%s", 
+                T_DARK
+                , *(*(*(tokens + doc) + pos) + CNT)
+                , *(*(*(tokens + doc) + pos) + DOC_TOKENS)
+                , *(*(*(tokens + doc) + pos) + TF)
+                , *(*(*(tokens + doc) + pos) + DOC_CNT)
+                , *(*(*(tokens + doc) + pos) + DOC_FREQ)
+                , *(*(*(tokens + doc) + pos) + IDF)
+                , *(*(*(tokens + doc) + pos) + TFIDF)
+                , T_END
+            );
             if(pos == (page * MAX_PAGESIZE) - 1){
                 printf(" press '+' & ENTER for more.. ");
-                c8 t;
                 while((t = getchar()) != '\n')
                     if(t == '+'){ page++; printf("\r%s%s%s%s\r", T_UP, T_HORIZ_ABS, T_ERASE_LINE, T_DOWN);} else break;
             }else printf("\n");
@@ -107,4 +115,3 @@ void show_tfidf(const f32 (*token)[MAX_DOC_TOKENS][SCHEMA], const u8 (*docs)[MAX
     }
     printf(" %s+-----+------+----------------------+---------+----------+------------+-----------+--------------+------------+------------+%s\n\n", T_DARK, T_END);
 }
-
