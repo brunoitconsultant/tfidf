@@ -15,11 +15,10 @@
 
 u32 pos, page = 1;
 
-void read(c8 output[MAX_DOC_BUFFER]){
-    c8 c;
-    u32 i = 0;
-    while((c = getchar()) != EOF) if((i + 1) < MAX_DOC_BUFFER) output[i++] = c;
-    output[i] = '\0';
+void read(u8 *out){
+    c8 c; u32 i = 0;
+    while((c = getchar()) != EOF) if((i + 1) < MAX_DOC_BUFFER) *(out + (i++)) = c;
+    *(out + i) = '\0';
     clearerr(stdin);
 }
 
@@ -42,18 +41,18 @@ c8 menu(){
     return c;
 }
 
-void show_documents(c8 documents[MAX_DOCS][MAX_DOC_BUFFER]){
+void show_documents(const u8 (*doc)[MAX_DOC_BUFFER]){
     printf(" %s+-------------+----------------+------+------------------+%s\n", T_DARK, T_END);
     printf(" %s| array       | address        | char | value            |%s\n", T_DARK, T_END);
     printf(" %s+-------------+----------------+------+------------------+%s\n", T_DARK, T_END);  
     for(u16 id = 0; id < MAX_DOCS; id++){
-        for(pos = 0; pos < (page * MAX_PAGESIZE) && documents[id][pos] != '\0'; pos++){
+        for(pos = 0; pos < (page * MAX_PAGESIZE) && *(*(doc + id) + pos) != '\0'; pos++){
             printf(" %s| %10d | %-10p | %-4d | %-17s |%s"
                 , T_DARK
                 , pos
-                , (void*)&documents[id][pos]
-                , documents[id][pos]
-                , (documents[id][pos] == '\n' ? T_CHAR_CR "                " : (c8[]){ documents[id][pos], '\0' })
+                , (void*)&*(*(doc + id) + pos)
+                , *(*(doc + id) + pos)
+                , (*(*(doc + id) + pos) == '\n' ? T_CHAR_CR "                " : (c8[]){ *(*(doc + id) + pos), '\0' })
                 , T_END
             );
             if(pos == (page * MAX_PAGESIZE) - 1){
@@ -67,7 +66,7 @@ void show_documents(c8 documents[MAX_DOCS][MAX_DOC_BUFFER]){
     printf(" %s+-------------+----------------+------+------------------+%s\n\n", T_DARK, T_END);
 }
 
-void show_stats(c8 documents[MAX_DOCS][MAX_DOC_BUFFER]){
+void show_stats(u8 documents[MAX_DOCS][MAX_DOC_BUFFER]){
     u32 docs = 0, rows = 0, words = 0, chars = 0;
     c8 chr, prev = '\0';
     printf(" %s+--------------------------------------------------------+%s\n", T_DARK, T_END);
@@ -88,7 +87,7 @@ void show_stats(c8 documents[MAX_DOCS][MAX_DOC_BUFFER]){
     printf(" %s+--------------------------------------------------------+%s\n\n", T_DARK, T_END);
 }
 
-void show_tfidf(f32 token[MAX_DOCS][MAX_DOC_TOKENS][SCHEMA], c8 document[MAX_DOCS][MAX_DOC_BUFFER]){
+void show_tfidf(f32 token[MAX_DOCS][MAX_DOC_TOKENS][SCHEMA], u8 document[MAX_DOCS][MAX_DOC_BUFFER]){
     printf(" %s+-----+------+----------------------+---------+----------+------------+-----------+--------------+------------+------------+%s\n", T_DARK, T_END);
     printf(" %s| Doc | Id   | Token                | Repeats | Doc Size | TF         | Corp Size | Seen in Docs | IDF        | TF/IDF     |%s\n", T_DARK, T_END);
     printf(" %s+-----+------+----------------------+---------+----------+------------+-----------+--------------+------------+------------+%s\n", T_DARK, T_END);

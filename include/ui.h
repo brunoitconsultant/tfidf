@@ -15,8 +15,8 @@ enum menu {
 };
 
 c8 menu                 ();
-void read               (c8     output      [MAX_DOC_BUFFER]                                                            );
-void show_documents     (c8     documents   [MAX_DOCS][MAX_DOC_BUFFER]                                                  );
-void show_stats         (c8     documents   [MAX_DOCS][MAX_DOC_BUFFER]                                                  );
-void show_tfidf         (f32    tokens      [MAX_DOCS][MAX_DOC_TOKENS][SCHEMA], c8 document[MAX_DOCS][MAX_DOC_BUFFER]   );
+void read               (u8         *doc                    );
+void show_documents     (const u8  (*doc)[MAX_DOC_BUFFER]   );
+void show_stats         (const u8   *doc                    );
+void show_tfidf         (const f32  *tok, const u8 *doc     );
 #endif

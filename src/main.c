@@ -2,7 +2,7 @@
 #include "tfidf.h"
 #include "ui.h"
 
-static c8 data[MAX_DOC_BUFFER];
+static u8 data[MAX_DOC_BUFFER];
 
 s32 main(void) {
     while(1){
