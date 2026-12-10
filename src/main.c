@@ -12,11 +12,11 @@ s32 main(void) {
                     choice      == M_DOC_1 
                     || choice   == M_DOC_2 
                     || choice   == M_DOC_3   ){ 
-                                                read            (data);     
-                                                upload          (data, choice - '1'); 
+                                                write           (data);     
+                                                ingest          (data, choice - '1'); 
                                                 show_stats      (document);}
         else if (   choice     == M_STATS   )   show_stats      (document);
-        else if (   choice     == M_DOCS    )   show_documents  (document);
+        else if (   choice     == M_DOCS    )   show_docs       (document);
         else if (   choice     == M_TFIDF   ){ 
                                                 idf             (token); 
                                                 show_tfidf      (token, document);}

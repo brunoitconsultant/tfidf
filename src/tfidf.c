@@ -9,7 +9,7 @@ static void     tf              (u8 data[MAX_DOC_BUFFER],           u16 docid   
 static u32      doc_freq        (f32 hash                                               );
 static u8       doc_cnt         (                                                       );
 
-void upload(const u8 *in, u16 id){
+void ingest(const u8 *in, u16 id){
     u32 i;
     for(i = 0; i < MAX_DOC_BUFFER && *(in + i) != '\0'; i++) document[id][i] = *(in + i);
     document[id][++i] = '\0';

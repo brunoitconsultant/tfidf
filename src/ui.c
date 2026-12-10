@@ -13,12 +13,10 @@
 #define T_ERASE_LINE_ABOVE  "\033[1A\r\033[K"
 #define T_DOWN              "\033[1B"
 
-u32 pos, page = 1;
-
-void read(u8* out){
-    c8 c; u32 i = 0;
-    while((c = getchar()) != EOF) if((i + 1) < MAX_DOC_BUFFER) *(out + (i++)) = c;
-    *(out + i) = '\0';
+void write(u8 *doc){
+    s16 c; u32 i = 0;
+    while((c = getchar()) != EOF) if(i++ < (MAX_DOC_BUFFER - 1)) *doc++ = c;
+    *doc++ = '\0';
     clearerr(stdin);
 }
 
@@ -41,18 +39,19 @@ c8 menu(){
     return c;
 }
 
-void show_documents(const u8 (*doc)[MAX_DOC_BUFFER]){
+void show_docs(const u8 (*docs)[MAX_DOC_BUFFER]){
+    u8 id; u32 pos, page = 1;
     printf(" %s+-------------+----------------+------+------------------+%s\n", T_DARK, T_END);
     printf(" %s| array       | address        | char | value            |%s\n", T_DARK, T_END);
     printf(" %s+-------------+----------------+------+------------------+%s\n", T_DARK, T_END);  
-    for(u16 id = 0; id < MAX_DOCS; id++){
-        for(pos = 0; pos < (page * MAX_PAGESIZE) && *(*(doc + id) + pos) != '\0'; pos++){
+    for(id = 0; id < MAX_DOCS; id++){
+        for(pos = 0; pos < (page * MAX_PAGESIZE) && *(*(docs + id) + pos) != '\0'; pos++){
             printf(" %s| %10d | %-10p | %-4d | %-17s |%s"
                 , T_DARK
                 , pos
-                , (void*)&*(*(doc + id) + pos)
-                , *(*(doc + id) + pos)
-                , (*(*(doc + id) + pos) == '\n' ? T_CHAR_CR "                " : (c8[]){ *(*(doc + id) + pos), '\0' })
+                , (void*)&*(*(docs + id) + pos)
+                , *(*(docs + id) + pos)
+                , (*(*(docs + id) + pos) == '\n' ? T_CHAR_CR "                " : (c8[]){ *(*(docs + id) + pos), '\0' })
                 , T_END
             );
             if(pos == (page * MAX_PAGESIZE) - 1){
@@ -88,6 +87,7 @@ void show_stats(const u8 (*docs)[MAX_DOC_BUFFER]){
 }
 
 void show_tfidf(const f32 (*token)[MAX_DOC_TOKENS][SCHEMA], const u8 (*docs)[MAX_DOC_BUFFER]){
+    u32 pos, page = 1;
     printf(" %s+-----+------+----------------------+---------+----------+------------+-----------+--------------+------------+------------+%s\n", T_DARK, T_END);
     printf(" %s| Doc | Id   | Token                | Repeats | Doc Size | TF         | Corp Size | Seen in Docs | IDF        | TF/IDF     |%s\n", T_DARK, T_END);
     printf(" %s+-----+------+----------------------+---------+----------+------------+-----------+--------------+------------+------------+%s\n", T_DARK, T_END);
