@@ -5,20 +5,19 @@ u8              document        [MAX_DOCS][MAX_DOC_BUFFER]          = { { '\0' }
 f32             token           [MAX_DOCS][MAX_DOC_TOKENS][SCHEMA]  = { { { '\0' } }    };
 static          u32 doc_terms   [MAX_DOC_TOKENS][2] = { { '\0' } };
 static          u32 term_cnt    [MAX_DOC_TOKENS][2] = { { '\0' } };
-static void     tf              (u8 data[MAX_DOC_BUFFER],           u16 docid           );
+static void     tf              (const u8 *doc, u16 docid                               );
 static u32      doc_freq        (f32 hash                                               );
 static u8       doc_cnt         (                                                       );
 
-void ingest(const u8 *in, u16 id){
+void ingest(const u8 *doc, u16 id){
     u32 i;
-    for(i = 0; i < MAX_DOC_BUFFER && *(in + i) != '\0'; i++) document[id][i] = *(in + i);
-    document[id][++i] = '\0';
-    tf      (document[id], id);
+    for(i = 0; i < MAX_DOC_BUFFER && *(doc + i) != '\0'; i++) *(*(document + id) + i) = *(doc + i);   
+    *(*(document + id) + (++i)) = '\0';
+    tf(*(document + id), id);
 }
 
-static void tf(u8 data[MAX_DOC_BUFFER], u16 docid){
-    c8 chr, prev = '\0';
-    u32 cnt = 0;
+static void tf(const u8 *data, u16 docid){
+    c8 chr, prev = '\0'; u32 cnt = 0;
     for(u32 i = 0; ((chr = data[i]) != '\0'); i++){
         if(
             ((chr >= 'A' && chr <= 'Z') || (chr >= 'a' && chr <= 'z') || (chr >= '0' && chr <= '9'))
