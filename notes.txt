@@ -37,5 +37,5 @@ Usefull commands
 ##############################################################################################################################
 
 GOALS:
-    - refactor the TFIDF to use pointers, as close as posible with C89
+    - refactor the TFIDF to use pointers, as close as posible with C89 (cont.)
 
