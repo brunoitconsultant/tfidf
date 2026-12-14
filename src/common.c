@@ -1,31 +1,27 @@
 #include "common.h"
 
-void concat(c8 input[], c8 output[], u32 length){
-    c8 tmp[length];
-    u16 p = 0;
-    for(u16 i = 0; i < length && output[i] != '\0'; i++)     tmp[p++] = output[i];
-    for(u16 i = 0; i < length && input[i] != '\0'; i++)      tmp[p++] = input[i];
-    tmp[p] = '\0'; p = 0;
-    for(u16 i = 0; i < length && tmp[i] != '\0'; i++)        output[p++] = tmp[i];
-    output[p] = '\0';
+void concat(const u8 *in, u8 *out){
+    u16 i, p = 0;
+    for(i = 0; i < MAX_SIZE && *(out+ i) != '\0'; i++)  *(out + (p++)) = *(out + i);
+    for(i = 0; i < MAX_SIZE && *(in + i) != '\0'; i++)  *(out + (p++)) = *(in  + i);
+    *(out + p) = '\0';
 }
 
-void itoa(u32 input, c8 output[]){
+void itoa(u32 in, u8 *out){
     u16 mod = 10, i = 10, x = 0;
-    c8 tmp[10] = { '\0' };
-   
-    if(input > 0){ 
-        while(input > 0){
-            tmp[--i] = (input % mod) + '0';
-            input /= mod;
+    u8 tmp[10] = { '\0' }; 
+    if(in > 0){ 
+        while(in > 0){
+            tmp[--i] = (in % mod) + '0';
+            in /= mod;
         }
     }else tmp[--i] = 0 + '0';
-    for(u16 i = 0; i < 10 ; i++) if(tmp[i] != '\0') output[x++] = tmp[i];
-    output[++x] = '\0';
+    for(i = 0; i < 10 ; i++) if(*(tmp + i) != '\0') *(out + (x++)) = *(tmp + i);
+    *(out + (++x)) = '\0';
 }
 
-u32 djb2(c8 input[], u32 length){
-    u32 hash = 5381;
-    for(u32 i = 0; i < length && input[i] != '\0'; i++) hash = ((hash << 5) + hash) + input[i];
+u32 djb2(const u8 *in){
+    u32 hash = 5381, i;
+    for(i = 0; i < MAX_SIZE && *(in + i) != '\0'; i++) hash = ((hash << 5) + hash) + *(in + i);
     return hash;
 }

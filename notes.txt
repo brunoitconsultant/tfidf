@@ -8,6 +8,8 @@ Usefull commands
     git remote set-url origin https://github.com/brunoitconsultant/<<repo>>.git /* pointing to a new repo (if renamed)      */
     git remote -v                                                               /* verify where poiting currently           */
 
+    git log --oneline --graph --decorate --all -n 15                            /* show a neat log of events in GitHub      */
+
     git fetch ; git pull                                                        /* update current branch from git (remote)  */
 
     git add . ; git commit -m "<<message>>" ; git push                          /* update git from local                    */
@@ -20,7 +22,9 @@ Usefull commands
 
     gh auth login                                                               /* login to GitHub (sudo apt install gh)    */
 
-    gh pr create --title "<<title>>" --body "<<body>>"                          /* create a pull request                    */
+    gh pr create --title "<<title>>" --body "<<body>>"                          /* create a pull request (to default branch)*/
+    gh pr create --base <<origin>> --title "<<title>>" --body "<<boddy>>"       /* similar as above, except targeting v2    */
+
     gh pr merge <<id>> --squash --auto --delete-branch                          /* auto merge the pull request and cleanup  */
 
     git checkout main ;
@@ -32,14 +36,6 @@ Usefull commands
 
 ##############################################################################################################################
 
-/************** Signed ******************************************************************/
-char            c8      1 byte:     -128                >       127                     */
-float           f32     4 bytes:    -3.402823 × 10³⁸    >       3.402823 × 10³⁸         */
-int             s32     4 bytes:    -2'147'483'648      >       2'147'483'647           */
-/************** Unsigned ****************************************************************/
-unsigned char   u8      1 byte:     0                   >       255                     */
-unsigned short  u16     2 bytes:    0                   >       65'535                  */
-unsigned int    u32     4 bytes:    0                   > 4'294'967'295                 */
-
-##############################################################################################################################
+GOALS:
+    - refactor the TFIDF to use pointers, as close as posible with C89 (cont.)
 

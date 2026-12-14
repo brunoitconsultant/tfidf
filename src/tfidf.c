@@ -1,52 +1,51 @@
 #include <math.h>
 #include "tfidf.h"
 
-c8              document        [MAX_DOCS][MAX_DOC_BUFFER]          = { { '\0' }        };
+u8              document        [MAX_DOCS][MAX_DOC_BUFFER]          = { { '\0' }        };
 f32             token           [MAX_DOCS][MAX_DOC_TOKENS][SCHEMA]  = { { { '\0' } }    };
 static          u32 doc_terms   [MAX_DOC_TOKENS][2] = { { '\0' } };
 static          u32 term_cnt    [MAX_DOC_TOKENS][2] = { { '\0' } };
-static void     tf              (c8 data[MAX_DOC_BUFFER],           u16 docid           );
+static void     tf              (u16 docid, const u8 *doc, f32 (*tok)[SCHEMA]           );
 static u32      doc_freq        (f32 hash                                               );
 static u8       doc_cnt         (                                                       );
 
-void upload(c8 data[MAX_DOC_BUFFER], u16 docid){
+void ingest(const u8 *doc, u16 id){
     u32 i;
-    for(i = 0; i < MAX_DOC_BUFFER && data[i] != '\0'; i++) document[docid][i] = data[i];
-    document[docid][++i] = '\0';
-    tf      (document[docid], docid);    
+    for(i = 0; i < MAX_DOC_BUFFER && *(doc + i) != '\0'; i++) *(*(document + id) + i) = *(doc + i);   
+    *(*(document + id) + (++i)) = '\0';
+    tf(id, *(document + id), *(token + id));
 }
 
-static void tf(c8 data[MAX_DOC_BUFFER], u16 docid){
-    c8 chr, prev = '\0';
-    u32 cnt = 0;
-    for(u32 i = 0; ((chr = data[i]) != '\0'); i++){
+static void tf(u16 docid, const u8 *doc, f32 (*tok)[SCHEMA]){
+    u16 chr, prev = '\0'; u32 cnt = 0; u32 i, t; u8 word[100] = { '\0' };
+    for(i = 0; ((chr = *(doc + i)) != '\0'); i++){
         if(
             ((chr >= 'A' && chr <= 'Z') || (chr >= 'a' && chr <= 'z') || (chr >= '0' && chr <= '9'))
             && ((prev < '0' || (prev > '9' && prev < 'A') || ((prev > 'Z' && prev < 'a') && prev > 'z')))
         ){
             if(cnt < (MAX_DOC_TOKENS - 1)){
-                token[docid][cnt][DOC]          = docid;
-                token[docid][cnt][TOKEN]        = cnt;
-                token[docid][cnt][BYTE_OFFSET]  = i;
-                token[docid][cnt][LENGTH]       = 1;
-                token[docid][cnt][CNT]          = 0;
+                *(*(tok + cnt) + DOC)           = docid;
+                *(*(tok + cnt) + TOKEN)         = cnt;
+                *(*(tok + cnt) + BYTE_OFFSET)   = i;
+                *(*(tok + cnt) + LENGTH)        = 1;
+                *(*(tok + cnt) + CNT)           = 0;
                 cnt++;
             }else break;
         }else if ((chr >= 'A' && chr <= 'Z') || (chr >= 'a' && chr <= 'z') || (chr >= '0' && chr <= '9')) token[docid][cnt-1][LENGTH]++;
         prev = chr;
     }
-    token[docid][cnt][LENGTH] = '\0';
-    for(u32 i = 0; token[docid][i][LENGTH] != '\0'; i++){
-        c8 word[100] = { '\0' }; u16 chr = 0;
-        for(u32 c = token[docid][i][BYTE_OFFSET]; c < (token[docid][i][BYTE_OFFSET] + token[docid][i][LENGTH]); c++) word[chr++] = data[c];
-        token[docid][i][HASH] = djb2(word, 65000);
-        token[docid][i][DOC_TOKENS] = cnt;
+    *(*(tok + cnt) + LENGTH) = '\0';
+    for(i = 0; *(*(tok + i) + LENGTH) != '\0'; i++){
+        for(t = 0; t < 100; t++) { word[t] = '\0'; } chr = 0;
+        for(t = *(*(tok + i) + BYTE_OFFSET); t < (*(*(tok + i) + BYTE_OFFSET) + *(*(tok + i) + LENGTH)); t++) word[chr++] = *(doc + t);
+        *(*(tok + i) + HASH) = djb2(word);
+        *(*(tok + i) + DOC_TOKENS) = cnt;
     }
-    for(u32 t = 0; t < token[docid][t][DOC_TOKENS]; t++)
-        for(u32 i = 0; i < token[docid][t][DOC_TOKENS]; i++)
-            if(token[docid][t][HASH] == token[docid][i][HASH]){
-                token[docid][t][CNT]++;
-                token[docid][t][TF] = token[docid][t][CNT] / token[docid][t][DOC_TOKENS];
+    for(t = 0; t < *(*(tok + t) + DOC_TOKENS); t++)
+        for(i = 0; i < *(*(tok + t) + DOC_TOKENS); i++)
+            if(*(*(tok + t) + HASH) == *(*(tok + i) + HASH)){
+                (*(*(tok + t) + CNT))++;
+                *(*(tok + t) + TF) = *(*(tok + t) + CNT) / *(*(tok + t) + DOC_TOKENS);
             }
 }
 
@@ -54,13 +53,13 @@ void idf(f32 token[MAX_DOCS][MAX_DOC_TOKENS][SCHEMA]){
     for(u32 i = 0; i < MAX_DOC_TOKENS; i++) { term_cnt[i][1] = '\0'; }
     for(u16 doc = 0; doc < MAX_DOCS; doc++){    
         for(u32 t = 0; token[doc][t][LENGTH] != '\0'; t++){
-            c8 tkey  [50]    = { '\0' }; 
-            c8 thash [50]    = { '\0' };
+            u8 tkey  [50]    = { '\0' }; 
+            u8 thash [50]    = { '\0' };
             itoa(token[doc][t][DOC], tkey);
-            concat((c8[]){ '_', '\0' }, tkey, 65000);
+            concat((u8[]){ '_', '\0' }, tkey);
             itoa(token[doc][t][HASH], thash);
-            concat(thash, tkey, 65000);
-            u32 hash = djb2(tkey, 65000); 
+            concat(thash, tkey);
+            u32 hash = djb2(tkey); 
             
             u16 id = (hash % MAX_DOC_TOKENS);
             while(doc_terms[id][0] > 0 && doc_terms[id][1] != token[doc][t][HASH]){ id++; }
@@ -85,9 +84,9 @@ void idf(f32 token[MAX_DOCS][MAX_DOC_TOKENS][SCHEMA]){
         }
 }
 
-static u32 doc_freq(f32 hash){ u32 ret = 0; for(u32 i = 0; i < MAX_DOC_TOKENS; i++) if(term_cnt[i][0] == hash) { ret = term_cnt[i][1]; } return ret; }
+static u32 doc_freq(f32 hash){ u32 ret = 0, i; for(i = 0; i < MAX_DOC_TOKENS; i++) if(term_cnt[i][0] == hash) { ret = term_cnt[i][1]; } return ret; }
 static u8 doc_cnt(){
-    u8 cnt = 0;
-    for(u8 i = 0; i < MAX_DOCS; i++) if(document[i][0] != '\0') cnt++;
+    u8 cnt = 0, i;
+    for(i = 0; i < MAX_DOCS; i++) if(document[i][0] != '\0') cnt++;
     return cnt;
 }
